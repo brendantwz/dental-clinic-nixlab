@@ -22,13 +22,13 @@
           <li><a href="services.html">Services</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="testimonials.html">Testimonials</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="location.html">Location</a></li>
         </ul>
         <div class="nav__cta">
-          <a href="https://wa.me/[WHATSAPP_NUMBER]?text=Hi%2C%20I'd%20like%20to%20enquire%20about%20a%20service%20at%20[Clinic%20Name]" class="btn btn-wa" target="_blank" rel="noopener">
+          <button type="button" class="btn btn-wa" data-booking-open>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
             Book Appointment
-          </a>
+          </button>
         </div>
         <button class="hamburger" aria-label="Toggle menu">
           <span></span><span></span><span></span>
@@ -42,11 +42,11 @@
     <a href="services.html">Services</a>
     <a href="about.html">About</a>
     <a href="testimonials.html">Testimonials</a>
-    <a href="contact.html">Contact</a>
-    <a href="https://wa.me/[WHATSAPP_NUMBER]?text=Hi%2C%20I'd%20like%20to%20book%20an%20appointment" class="btn btn-wa" target="_blank" rel="noopener">
+    <a href="location.html">Location</a>
+    <button type="button" class="btn btn-wa" data-booking-open>
       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
       Book via WhatsApp
-    </a>
+    </button>
   </div>
 
   <!-- ======== PAGE HERO ======== -->
@@ -97,11 +97,12 @@
     <div class="container">
       <div class="service-section__grid">
         <div class="service-section__visual reveal">
-          <img src="https://placehold.co/640x480/D6F3F4/004346?text=General+Check-Up" alt="General dental check-up and cleaning" />
+          <img src="https://images.unsplash.com/photo-1681939282781-341ac4f61996?auto=format&fit=crop&q=80&w=640&h=480" alt="General dental check-up and cleaning" />
         </div>
         <div class="service-section__body reveal reveal-delay-2">
           <span class="eyebrow">Preventive Care</span>
           <h2>General Check-Up & Cleaning</h2>
+          <span class="price-tag">Starting from RM [Price]</span>
           <p>Your oral health is the foundation of your overall wellbeing. Our comprehensive check-ups go beyond a quick look — we screen for early signs of decay, gum disease, and oral cancer, giving you a full picture of your dental health. Paired with a professional clean, it's the single best investment you can make for your smile.</p>
           <p>We recommend visiting every 6 months to catch small issues before they become expensive problems.</p>
           <ul class="service-benefit-list">
@@ -111,7 +112,7 @@
             <li>Oral cancer screening</li>
             <li>Personalised homecare advice</li>
           </ul>
-          <a href="https://wa.me/[WHATSAPP_NUMBER]?text=Hi%2C%20I'd%20like%20to%20book%20a%20General%20Check-Up%20at%20[Clinic%20Name]" class="btn btn-wa" target="_blank" rel="noopener">
+          <a href="https://wa.me/[WHATSAPP_NUMBER]?text=Hello%2C%20I%20am%20interested%20to%20know%20more%20about%20General%20Check-Up%20%26%20Cleaning" class="btn btn-wa" target="_blank" rel="noopener">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
             Book a Check-Up
           </a>
@@ -125,11 +126,12 @@
     <div class="container">
       <div class="service-section__grid">
         <div class="service-section__visual reveal">
-          <img src="https://placehold.co/640x480/74B3CE/FFFFFF?text=Teeth+Whitening" alt="Professional teeth whitening" />
+          <img src="https://images.unsplash.com/photo-1677026010083-78ec7f1b84ed?auto=format&fit=crop&q=80&w=640&h=480" alt="Professional teeth whitening" />
         </div>
         <div class="service-section__body reveal reveal-delay-2">
           <span class="eyebrow">Cosmetic Dentistry</span>
           <h2>Teeth Whitening</h2>
+          <span class="price-tag">Starting from RM [Price]</span>
           <p>Discolouration from coffee, tea, and age is one of the most common smile concerns — and one of the easiest to fix. Our professional in-chair whitening uses clinically proven agents to lift stains safely, delivering dramatically brighter results in just one visit.</p>
           <p>Unlike over-the-counter kits, our treatment is supervised, customised to your sensitivity level, and works on surface and deep-set stains alike.</p>
           <ul class="service-benefit-list">
@@ -139,7 +141,7 @@
             <li>Take-home maintenance kit included</li>
             <li>Long-lasting results with simple aftercare</li>
           </ul>
-          <a href="https://wa.me/[WHATSAPP_NUMBER]?text=Hi%2C%20I'd%20like%20to%20know%20more%20about%20Teeth%20Whitening%20at%20[Clinic%20Name]" class="btn btn-wa" target="_blank" rel="noopener">
+          <a href="https://wa.me/[WHATSAPP_NUMBER]?text=Hello%2C%20I%20am%20interested%20to%20know%20more%20about%20Teeth%20Whitening" class="btn btn-wa" target="_blank" rel="noopener">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
             Enquire About Whitening
           </a>
@@ -153,11 +155,12 @@
     <div class="container">
       <div class="service-section__grid">
         <div class="service-section__visual reveal">
-          <img src="https://placehold.co/640x480/508991/FFFFFF?text=Braces+%26+Aligners" alt="Braces and orthodontic treatment" />
+          <img src="https://images.unsplash.com/photo-1720685193964-4529228a33c1?auto=format&fit=crop&q=80&w=640&h=480" alt="Braces and orthodontic treatment" />
         </div>
         <div class="service-section__body reveal reveal-delay-2">
           <span class="eyebrow">Orthodontics</span>
           <h2>Braces & Clear Aligners</h2>
+          <span class="price-tag">Starting from RM [Price]</span>
           <p>A straighter smile isn't just about looks — proper alignment reduces crowding, makes cleaning easier, and protects your teeth from uneven wear. We offer a full range of orthodontic options for children and adults, from traditional braces to nearly invisible clear aligners.</p>
           <p>Every treatment begins with a full consultation and custom treatment plan, so you know exactly what to expect at every stage.</p>
           <ul class="service-benefit-list">
@@ -167,7 +170,7 @@
             <li>Regular progress reviews every 4–6 weeks</li>
             <li>Retainers included post-treatment</li>
           </ul>
-          <a href="https://wa.me/[WHATSAPP_NUMBER]?text=Hi%2C%20I'd%20like%20to%20enquire%20about%20Braces%20or%20Aligners%20at%20[Clinic%20Name]" class="btn btn-wa" target="_blank" rel="noopener">
+          <a href="https://wa.me/[WHATSAPP_NUMBER]?text=Hello%2C%20I%20am%20interested%20to%20know%20more%20about%20Braces%20%26%20Clear%20Aligners" class="btn btn-wa" target="_blank" rel="noopener">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
             Book a Consultation
           </a>
@@ -181,11 +184,12 @@
     <div class="container">
       <div class="service-section__grid">
         <div class="service-section__visual reveal">
-          <img src="https://placehold.co/640x480/004346/D6F3F4?text=Dental+Implants" alt="Dental implant procedure" />
+          <img src="https://images.unsplash.com/photo-1593022356769-11f762e25ed9?auto=format&fit=crop&q=80&w=640&h=480" alt="Dental implant procedure" />
         </div>
         <div class="service-section__body reveal reveal-delay-2">
           <span class="eyebrow">Restorative Dentistry</span>
           <h2>Dental Implants</h2>
+          <span class="price-tag">Starting from RM [Price]</span>
           <p>Dental implants are the closest thing to a natural tooth — a titanium post fused to your jawbone, topped with a lifelike crown. Unlike dentures or bridges, implants don't slip, don't require neighbouring teeth to be altered, and can last a lifetime with proper care.</p>
           <p>We conduct thorough assessments including 3D scans before recommending implants, ensuring you're a suitable candidate and that the placement is precise.</p>
           <ul class="service-benefit-list">
@@ -195,7 +199,7 @@
             <li>3D scan assessment for precise placement</li>
             <li>Long-lasting with routine oral hygiene</li>
           </ul>
-          <a href="https://wa.me/[WHATSAPP_NUMBER]?text=Hi%2C%20I'd%20like%20to%20enquire%20about%20Dental%20Implants%20at%20[Clinic%20Name]" class="btn btn-wa" target="_blank" rel="noopener">
+          <a href="https://wa.me/[WHATSAPP_NUMBER]?text=Hello%2C%20I%20am%20interested%20to%20know%20more%20about%20Dental%20Implants" class="btn btn-wa" target="_blank" rel="noopener">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
             Enquire About Implants
           </a>
@@ -209,11 +213,12 @@
     <div class="container">
       <div class="service-section__grid">
         <div class="service-section__visual reveal">
-          <img src="https://placehold.co/640x480/D6F3F4/172A3A?text=Root+Canal" alt="Root canal treatment" />
+          <img src="https://images.unsplash.com/photo-1777445374290-eedda5be8e5b?auto=format&fit=crop&q=80&w=640&h=480" alt="Root canal treatment" />
         </div>
         <div class="service-section__body reveal reveal-delay-2">
           <span class="eyebrow">Restorative Dentistry</span>
           <h2>Root Canal Treatment</h2>
+          <span class="price-tag">Starting from RM [Price]</span>
           <p>A root canal has an undeserved reputation — with modern techniques and effective anaesthesia, most patients describe it as no more uncomfortable than a routine filling. The treatment removes infected pulp tissue, relieves pain, and saves the tooth from extraction.</p>
           <p>We use rotary endodontic instruments for faster, more precise treatment, and we take every step to keep you relaxed and informed throughout the procedure.</p>
           <ul class="service-benefit-list">
@@ -223,7 +228,7 @@
             <li>Effective local anaesthesia — virtually painless</li>
             <li>Sealed with a durable crown for long-term protection</li>
           </ul>
-          <a href="https://wa.me/[WHATSAPP_NUMBER]?text=Hi%2C%20I'd%20like%20to%20enquire%20about%20Root%20Canal%20Treatment%20at%20[Clinic%20Name]" class="btn btn-wa" target="_blank" rel="noopener">
+          <a href="https://wa.me/[WHATSAPP_NUMBER]?text=Hello%2C%20I%20am%20interested%20to%20know%20more%20about%20Root%20Canal%20Treatment" class="btn btn-wa" target="_blank" rel="noopener">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
             Book Root Canal Treatment
           </a>
@@ -237,11 +242,12 @@
     <div class="container">
       <div class="service-section__grid">
         <div class="service-section__visual reveal">
-          <img src="https://placehold.co/640x480/172A3A/74B3CE?text=Emergency+Care" alt="Emergency dental care" />
+          <img src="https://images.unsplash.com/photo-1667133295315-820bb6481730?auto=format&fit=crop&q=80&w=640&h=480" alt="Emergency dental care" />
         </div>
         <div class="service-section__body reveal reveal-delay-2">
           <span class="eyebrow">Urgent Care</span>
           <h2>Emergency Dental Care</h2>
+          <span class="price-tag">Starting from RM [Price]</span>
           <p>Dental emergencies don't wait for a convenient moment. Severe toothache, a knocked-out tooth, a broken crown, or a swollen jaw can worsen significantly within hours if left untreated. We reserve same-day slots for urgent cases — message us on WhatsApp and we'll get you seen as quickly as possible.</p>
           <p>If you're in pain right now, don't hesitate — reach out immediately and our team will prioritise your care.</p>
           <ul class="service-benefit-list">
@@ -251,7 +257,7 @@
             <li>Lost fillings, crowns & broken dentures</li>
             <li>WhatsApp response within minutes</li>
           </ul>
-          <a href="https://wa.me/[WHATSAPP_NUMBER]?text=URGENT%3A%20I%20need%20emergency%20dental%20care%20at%20[Clinic%20Name]" class="btn btn-wa" target="_blank" rel="noopener">
+          <a href="https://wa.me/[WHATSAPP_NUMBER]?text=Hello%2C%20I%20am%20interested%20to%20know%20more%20about%20Emergency%20Dental%20Care" class="btn btn-wa" target="_blank" rel="noopener">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
             Get Emergency Help Now
           </a>
@@ -269,10 +275,10 @@
           <p>Chat with us on WhatsApp and we'll guide you to the right treatment. No commitment, just friendly advice.</p>
         </div>
         <div class="cta-banner__actions">
-          <a href="https://wa.me/[WHATSAPP_NUMBER]?text=Hi%2C%20I%20need%20help%20choosing%20the%20right%20treatment%20at%20[Clinic%20Name]" class="btn btn-wa" target="_blank" rel="noopener">
+          <button type="button" class="btn btn-wa" data-booking-open>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
             Ask Us on WhatsApp
-          </a>
+          </button>
         </div>
       </div>
     </div>
@@ -291,7 +297,7 @@
           <div class="footer__social">
             <a href="#" aria-label="Facebook">f</a>
             <a href="#" aria-label="Instagram">ig</a>
-            <a href="https://wa.me/[WHATSAPP_NUMBER]" target="_blank" aria-label="WhatsApp">wa</a>
+            <button type="button" class="footer__social-btn" data-booking-open aria-label="WhatsApp">wa</button>
           </div>
         </div>
         <div class="footer__col">
@@ -309,14 +315,14 @@
           <ul>
             <li><a href="about.html">About Us</a></li>
             <li><a href="testimonials.html">Testimonials</a></li>
-            <li><a href="contact.html">Contact</a></li>
+            <li><a href="location.html">Location</a></li>
           </ul>
         </div>
         <div class="footer__col">
           <h5>Contact</h5>
           <ul>
             <li><a href="tel:[PHONE]">[Phone]</a></li>
-            <li><a href="https://wa.me/[WHATSAPP_NUMBER]" target="_blank">WhatsApp Us</a></li>
+            <li><button type="button" class="link-plain" data-booking-open>WhatsApp Us</button></li>
             <li><a href="#">[Address], [City]</a></li>
             <li><a href="#">Mon–Sat: 9am–6pm</a></li>
           </ul>
@@ -331,12 +337,13 @@
 
   <!-- Floating WhatsApp Button -->
   <div class="wa-float">
-    <a href="https://wa.me/[WHATSAPP_NUMBER]?text=Hi%2C%20I'd%20like%20to%20enquire%20about%20a%20service%20at%20[Clinic%20Name]" class="wa-float__btn" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <button type="button" class="wa-float__btn" data-booking-open aria-label="Chat on WhatsApp">
       <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-    </a>
+    </button>
     <div class="wa-float__tooltip">Book via WhatsApp</div>
   </div>
 
+  <script src="assets/js/booking-flow.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
 </html>
