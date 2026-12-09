@@ -1,0 +1,190 @@
+{
+  "site": {
+    "name": "Lim & Ismail Family Dental",
+    "short": "Lim & Ismail",
+    "area": "Taman Tun Dr Ismail",
+    "demo": true,
+    "demoNote": "Demo site by Nixlab. Lim & Ismail Family Dental is not a real clinic.",
+    "whatsapp": "60120000000",
+    "phone": "03-7700 1234",
+    "email": "hello@limismaildental.my",
+    "address": "22-1, Jalan Datuk Sulaiman 7, Taman Tun Dr Ismail, 60000 Kuala Lumpur",
+    "mapsQuery": "Taman Tun Dr Ismail, Kuala Lumpur",
+    "parking": "Free parking behind the block after 6pm and all day Sunday. Daytime street parking is RM1/hour (pay with Flexi Parking).",
+    "transit": "TTDI MRT station, 8 minutes on foot. Take Exit B and walk past the wet market.",
+    "access": "Ground-floor treatment room for wheelchairs and prams. Tell us when you book.",
+    "since": "2014",
+    "rating": "4.9",
+    "reviewCount": "1,240",
+    "smiles": "Over 6,000 patients since 2014",
+    "hours": [
+      { "days": "Monday to Friday", "open": "09:00", "close": "21:00", "dow": [1, 2, 3, 4, 5] },
+      { "days": "Saturday", "open": "09:00", "close": "18:00", "dow": [6] },
+      { "days": "Sunday", "open": "10:00", "close": "16:00", "dow": [0] }
+    ],
+    "holidayNote": "Closed on the first day of Hari Raya, Chinese New Year and Deepavali. Other public holidays: Sunday hours."
+  },
+  "home": {
+    "title": "Family dentists in TTDI, open evenings and Sundays",
+    "lead": "Dr. Lim Wei Shen and Dr. Nurul Ain Ismail have looked after TTDI families since 2014. Our prices are on this page, so nothing surprises you at the counter.",
+    "priceTitle": "What things cost",
+    "priceNote": "Prices start from these amounts. Your dentist confirms the final price before any treatment starts. We take cash, cards and DuitNow QR, with monthly instalments for braces and aligners.",
+    "reviewsTitle": "What patients say",
+    "doctorsTitle": "Your two dentists",
+    "visitTitle": "Finding us"
+  },
+  "prices": [
+    { "group": "Everyday", "items": [
+      { "name": "Consultation and check-up", "price": "RM40", "page": "check-ups.html" },
+      { "name": "Scaling and polishing", "price": "RM90", "page": "check-ups.html" },
+      { "name": "Kids' check-up (under 12)", "price": "RM30", "page": "check-ups.html" },
+      { "name": "Tooth-coloured filling", "price": "from RM100" }
+    ]},
+    { "group": "Straighter teeth", "items": [
+      { "name": "Metal braces", "price": "from RM4,800", "page": "braces.html" },
+      { "name": "Ceramic braces", "price": "from RM6,500", "page": "braces.html" },
+      { "name": "Clear aligners", "price": "from RM9,000", "page": "braces.html" }
+    ]},
+    { "group": "Pain and emergencies", "items": [
+      { "name": "Emergency visit, same day", "price": "RM60", "page": "emergencies.html" },
+      { "name": "Tooth extraction", "price": "from RM120", "page": "emergencies.html" },
+      { "name": "Root canal treatment", "price": "from RM650", "page": "emergencies.html" }
+    ]},
+    { "group": "Other treatments", "items": [
+      { "name": "In-clinic whitening", "price": "RM850" },
+      { "name": "Dental implant (one tooth)", "price": "from RM5,500" },
+      { "name": "Full dentures", "price": "from RM1,800" }
+    ]}
+  ],
+  "doctors": [
+    {
+      "name": "Dr. Lim Wei Shen",
+      "creds": "BDS (UM), MClinDent Orthodontics (UK)",
+      "photo": "https://images.unsplash.com/photo-1674775372058-c4c8813c6611?auto=format&fit=crop&q=80&w=600&h=750",
+      "line": "Handles braces and aligners. He'll show you a scan of your bite before you decide anything.",
+      "bio": "Wei Shen grew up three streets from the clinic. After 6 years at a government hospital he trained in orthodontics in Manchester and came home to open the clinic with Nurul in 2014. Most of his week is braces and aligners for teenagers and adults who put it off for years.",
+      "langs": "English, Bahasa Malaysia, Mandarin, Cantonese",
+      "book": "Dr. Lim"
+    },
+    {
+      "name": "Dr. Nurul Ain Ismail",
+      "creds": "BDS (USM)",
+      "photo": "https://images.unsplash.com/photo-1681939282781-341ac4f61996?auto=format&fit=crop&q=80&w=600&h=750",
+      "line": "Family and children's dentistry. Patient with nervous kids and nervous adults.",
+      "bio": "Nurul has done check-ups for some of the same families for 10 years, from a child's first visit to the same child's wisdom teeth. She sees most of the emergency cases and keeps the evening slots for people who can't come during office hours.",
+      "langs": "Bahasa Malaysia, English",
+      "book": "Dr. Nurul"
+    }
+  ],
+  "reviews": [
+    { "name": "Farah Z.", "when": "2 weeks ago", "for": "Kids' check-up", "text": "My 5-year-old screamed at the last dentist. Dr. Nurul let her hold the mirror and count her own teeth first. She asked when she can go back." },
+    { "name": "Jason T.", "when": "1 month ago", "for": "Clear aligners", "text": "Dr. Lim showed me the scan and the price for aligners and for braces side by side, and said braces would do the job for less. 11 months in and my gap is closed." },
+    { "name": "Mei Ling W.", "when": "3 weeks ago", "for": "Emergency visit", "text": "Cracked a molar at dinner on a Thursday. Sent a WhatsApp at 7.40pm and was in the chair by 8.15pm. Price was exactly what the website said." },
+    { "name": "Arjun K.", "when": "2 months ago", "for": "Scaling", "text": "Booked through WhatsApp, got a reply in 10 minutes, came in after work at 7pm. In and out in 35 minutes. Parking at the back is free after 6pm." },
+    { "name": "Siti A.", "when": "1 month ago", "for": "Root canal", "text": "I was scared of root canal for years. Two visits, no pain, and they told me the total cost before starting. Wish I'd come sooner." },
+    { "name": "Daniel C.", "when": "4 months ago", "for": "Wisdom tooth", "text": "Clear instructions for after the extraction on WhatsApp, and Dr. Nurul messaged the next morning to check on me. Didn't expect that." },
+    { "name": "Priya R.", "when": "5 days ago", "for": "Whitening", "text": "Two shades lighter in one hour for my sister's wedding. They told me honestly it won't last forever if I keep drinking teh tarik." },
+    { "name": "Hafiz M.", "when": "2 months ago", "for": "Family check-ups", "text": "We bring all four kids on a Sunday morning in one go. They space the slots so we're done before lunch." }
+  ],
+  "pages": {
+    "check-ups": {
+      "nav": "Check-ups",
+      "title": "Check-ups and cleaning",
+      "lead": "A check-up and scaling takes about 40 minutes. Come every 6 months and most problems get caught while they're still small and cheap.",
+      "price": "Check-up RM40 · Scaling RM90 · Kids RM30",
+      "photo": "https://images.unsplash.com/photo-1667133295315-820bb6481730?auto=format&fit=crop&q=80&w=1000&h=750",
+      "reason": "General check-up and cleaning",
+      "stepsTitle": "What happens at your visit",
+      "steps": [
+        { "t": "Quick chat", "d": "Any pain, sensitivity or worries? Tell us. Takes 2 minutes." },
+        { "t": "Check", "d": "The dentist checks every tooth and your gums. X-rays only if something needs a closer look (RM35)." },
+        { "t": "Scaling and polishing", "d": "We remove the hard build-up brushing can't reach. It can feel scratchy, but it shouldn't hurt. Tell us if it does." },
+        { "t": "What we found", "d": "You see photos of anything we spotted, what it costs to fix, and whether it can wait." }
+      ],
+      "kidsTitle": "Bringing your kids",
+      "kids": "From age 2. The first visit is mostly letting them sit in the chair and get used to us. Book the whole family back to back on a weekend and we'll space the slots so you're done in one morning.",
+      "review": 0,
+      "faq": [
+        { "q": "Does scaling damage my teeth?", "a": "No. Scaling removes hardened plaque, not enamel. Your teeth may feel a bit sensitive for a day." },
+        { "q": "How often should I come?", "a": "Every 6 months for most people. If you have gum problems, every 3 to 4 months." }
+      ]
+    },
+    "braces": {
+      "nav": "Braces & aligners",
+      "title": "Braces and clear aligners",
+      "lead": "Dr. Lim scans your teeth, shows you what moves and how long it takes, and gives you the full price for each option before you choose. The first consultation is RM40.",
+      "price": "Metal from RM4,800 · Ceramic from RM6,500 · Aligners from RM9,000",
+      "photo": "https://images.unsplash.com/photo-1720685193964-4529228a33c1?auto=format&fit=crop&q=80&w=1000&h=750",
+      "reason": "Braces or aligners consultation",
+      "compareTitle": "Which one suits you",
+      "compare": {
+        "cols": ["Metal braces", "Ceramic braces", "Clear aligners"],
+        "rows": [
+          { "label": "Total cost", "vals": ["RM4,800–6,500", "RM6,500–8,500", "RM9,000–16,000"] },
+          { "label": "Typical time", "vals": ["18–24 months", "18–24 months", "9–18 months"] },
+          { "label": "Seen by others", "vals": ["Yes", "Barely, tooth-coloured", "Almost invisible"] },
+          { "label": "Visits", "vals": ["Every 4–6 weeks", "Every 4–6 weeks", "Every 8–10 weeks"] },
+          { "label": "Good for", "vals": ["Any case, lowest cost", "Adults at work", "Mild to moderate cases, disciplined wearers"] }
+        ]
+      },
+      "payTitle": "Paying for it",
+      "pay": "Pay a deposit when you start, then monthly over the treatment, interest-free. Example: metal braces at RM4,800 is RM1,200 to start, then RM200 a month for 18 months.",
+      "review": 1,
+      "faq": [
+        { "q": "Am I too old for braces?", "a": "No. About a third of our braces patients are over 30. Healthy gums matter more than age." },
+        { "q": "Do braces hurt?", "a": "Your teeth ache for 2 to 3 days after each tightening. Paracetamol and soft food help." }
+      ]
+    },
+    "emergencies": {
+      "nav": "Toothache & emergencies",
+      "title": "Toothache or a broken tooth?",
+      "lead": "WhatsApp us a photo and tell us where it hurts. On weekdays we keep evening slots free for emergencies until 9pm, so most people are seen the same day.",
+      "price": "Emergency visit RM60 · Extraction from RM120 · Root canal from RM650",
+      "photo": "https://images.unsplash.com/photo-1777445374290-eedda5be8e5b?auto=format&fit=crop&q=80&w=1000&h=750",
+      "reason": "Emergency: toothache or broken tooth",
+      "nowTitle": "Before you get here",
+      "now": [
+        { "t": "Knocked-out tooth", "d": "Pick it up by the top, not the root. Keep it in milk and come straight in. The first hour matters." },
+        { "t": "Swelling", "d": "Cold compress on the cheek, 15 minutes on, 15 off. If your eye or throat swells, go to a hospital emergency department now." },
+        { "t": "Bad toothache", "d": "Paracetamol or ibuprofen as the packet says. Don't put aspirin on the gum, it burns." },
+        { "t": "Broken tooth or filling", "d": "Rinse with warm water, keep the piece if you can, and chew on the other side." }
+      ],
+      "review": 2,
+      "faq": [
+        { "q": "What if you're closed?", "a": "WhatsApp us anyway. We reply first thing in the morning and keep a slot for you. For swelling that affects breathing, go to a hospital." },
+        { "q": "Will you pull the tooth out?", "a": "Only if it can't be saved. We tell you the options and prices for saving it first." }
+      ]
+    }
+  },
+  "about": {
+    "title": "Two dentists, one neighbourhood",
+    "lead": "We opened in 2014 because we wanted a clinic where you see the same dentist each time, prices are written down, and evenings are for people who work.",
+    "photo": "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=1200&h=800",
+    "how": [
+      { "t": "The same dentist each visit", "d": "Your dentist knows your history, so you don't explain it again." },
+      { "t": "Prices before treatment", "d": "You get the cost in writing before we start. If it changes, we stop and ask." },
+      { "t": "Evenings and Sundays", "d": "Open until 9pm on weekdays and on Sunday mornings, so you don't need to take leave." }
+    ]
+  },
+  "faq": {
+    "title": "Questions people ask before booking",
+    "items": [
+      { "q": "How much is a check-up?", "a": "RM40 for the consultation and check-up, RM90 for scaling and polishing, RM30 for children under 12. X-rays are RM35 and only when needed." },
+      { "q": "Do you accept insurance or company panels?", "a": "We're a panel clinic for several company dental plans. Send us your company name on WhatsApp and we'll check. For insurance, we give you an itemised receipt to claim." },
+      { "q": "Can I pay in instalments?", "a": "For braces and aligners, yes: a deposit, then monthly payments with no interest. Other treatments are paid on the day by cash, card or DuitNow QR." },
+      { "q": "Will it hurt?", "a": "Check-ups and scaling shouldn't hurt. For fillings, root canals and extractions we numb the area first. Tell us if you're nervous and we'll go slower and explain each step." },
+      { "q": "How do I book?", "a": "WhatsApp us with the day and time you prefer. We usually reply within 15 minutes during opening hours." },
+      { "q": "Can I bring my children?", "a": "Yes, from age 2. Book siblings back to back and we'll see them in one go." },
+      { "q": "Do you see emergencies?", "a": "Yes, most of them the same day. WhatsApp a photo and describe the pain. We keep weekday evening slots free for emergencies." },
+      { "q": "Which languages do you speak?", "a": "English, Bahasa Malaysia, Mandarin and Cantonese." },
+      { "q": "Where do I park?", "a": "Free parking behind the block after 6pm and on Sundays. Daytime street parking is RM1 an hour." },
+      { "q": "How long do braces take?", "a": "Usually 18 to 24 months for braces and 9 to 18 months for clear aligners. Dr. Lim gives you your own estimate after a scan." },
+      { "q": "Is teeth whitening safe?", "a": "Yes, done in the clinic with a gel made for teeth. Some people feel sensitive for a day or two. We check your teeth first." },
+      { "q": "What do I bring to my first visit?", "a": "Your IC or passport, any recent dental X-rays, and a list of medicines you take." }
+    ]
+  },
+  "contact": {
+    "title": "Finding the clinic",
+    "lead": "Ground floor, next to the pharmacy, across the road from the wet market."
+  }
+}
