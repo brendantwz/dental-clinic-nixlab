@@ -92,7 +92,7 @@
   }
 
   function setMedia() {
-    var t = T(), src = (t ? t.img : E.img) + "?auto=format&fit=crop&crop=faces,entropy&q=70&w=880&h=300";
+    var t = T(), src = (t ? t.img : E.img) + "?auto=format&fit=crop&crop=faces,entropy&q=72&w=1280&h=260";
     if (img.getAttribute("src") !== src) {
       img.classList.add("is-swapping");
       var pre = new Image(); pre.onload = pre.onerror = function () { img.src = src; img.classList.remove("is-swapping"); }; pre.src = src;
@@ -143,7 +143,7 @@
         E.treatments.map(function (x) {
           var c = offerFor(x.id);
           return '<label class="tile' + (x.urgent ? " tile--urgent" : "") + '"><input type="radio" name="t" value="' + x.id + '"' + (S.t === x.id ? " checked" : "") + ">" +
-            '<img src="' + x.img + '?auto=format&fit=crop&q=60&w=96&h=96" alt="" width="48" height="48" loading="lazy">' +
+            '<img src="' + x.img + '?auto=format&fit=crop&crop=faces,entropy&q=65&w=360&h=200" alt="" width="180" height="100" loading="lazy">' +
             '<span class="tile__name">' + esc(x.name) + "</span>" +
             '<span class="tile__from">' + (x.urgent ? "Seen today" : "from " + rm(fromPrice(x))) + "</span>" +
             (c ? '<span class="tile__offer">' + esc(c.label) + "</span>" : "") + "</label>";
@@ -342,5 +342,7 @@
   }
 
   var q = new URLSearchParams(location.search);
-  if (q.get("t")) preselect(q.get("t"), q.get("o"), "link"); else render(0);
+  if (q.get("t")) preselect(q.get("t"), q.get("o"), "link");
+  else if (root.getAttribute("data-preset")) { S.t = root.getAttribute("data-preset"); resetCounts(T()); S.step = 1; render(0); }
+  else render(0);
 })();

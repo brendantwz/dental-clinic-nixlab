@@ -63,7 +63,50 @@
       "Open until 9pm on weekdays",
       "Sundays 10am to 4pm",
       "Instalments for braces and aligners"
-    ]
+    ],
+    "treatTitle": "Treatments, priced before you come in",
+    "treatLead": "Pick one to see your price in the estimator. Your dentist confirms it before anything starts.",
+    "offersTitle": "Offers running now",
+    "pricesTitle": "The full price list",
+    "doctorsLead": "You see the same one every time. They remember your teeth, your worries and your kids' names.",
+    "stepsTitle": "Your first visit, start to finish",
+    "steps": [
+      {
+        "t": "Get your estimate",
+        "d": "Pick a treatment and a time on this page. We confirm on WhatsApp, usually within 15 minutes.",
+        "img": "https://images.unsplash.com/photo-1762625570087-6d98fca29531"
+      },
+      {
+        "t": "Arrive",
+        "d": "Free parking behind the block after 6pm. A two-minute form at the counter, then straight in.",
+        "img": "https://images.unsplash.com/photo-1629909614456-6b1c5c94cecc"
+      },
+      {
+        "t": "Chat and check",
+        "d": "Tell us what's bothering you. Your dentist checks and shows you photos of what they see.",
+        "img": "https://images.unsplash.com/photo-1606811841689-23dfddce3e95"
+      },
+      {
+        "t": "Your plan and price, in writing",
+        "d": "Every option with its price. Nothing starts until you say yes.",
+        "img": "https://images.unsplash.com/photo-1667133295311-e6911e6e22db"
+      },
+      {
+        "t": "Treatment and aftercare",
+        "d": "Done gently, at your pace. Your dentist messages you the next day to check in.",
+        "img": "https://images.unsplash.com/photo-1657470179447-0f5aa16daa91"
+      }
+    ],
+    "clinicTitle": "Come and see us",
+    "gallery": [
+      "https://images.unsplash.com/photo-1629909614456-6b1c5c94cecc",
+      "https://images.unsplash.com/photo-1704455306251-b4634215d98f",
+      "https://images.unsplash.com/photo-1728342057953-94bfad8f0e7e",
+      "https://images.unsplash.com/photo-1629909613654-28e377c37b09"
+    ],
+    "faqTitle": "Before you book",
+    "ctaTitle": "Know your price before you walk in",
+    "ctaLead": "Four quick taps, a price on every one, and a slot that fits around work."
   },
   "prices": [
     {
@@ -156,16 +199,18 @@
       "line": "Handles braces and aligners. He'll show you a scan of your bite before you decide anything.",
       "bio": "Wei Shen grew up three streets from the clinic. After 6 years at a government hospital he trained in orthodontics in Manchester and came home to open the clinic with Nurul in 2014. Most of his week is braces and aligners for teenagers and adults who put it off for years.",
       "langs": "English, Bahasa Malaysia, Mandarin, Cantonese",
-      "book": "Dr. Lim"
+      "book": "Dr. Lim",
+      "role": "Braces and aligners"
     },
     {
       "name": "Dr. Nurul Ain Ismail",
       "creds": "BDS (USM)",
-      "photo": "https://images.unsplash.com/photo-1681939282781-341ac4f61996?auto=format&fit=crop&q=80&w=600&h=750",
+      "photo": "https://images.unsplash.com/photo-1681939282741-9ace0a227977?auto=format&fit=crop&q=80&w=600&h=750",
       "line": "Family and children's dentistry. Patient with nervous kids and nervous adults.",
       "bio": "Nurul has done check-ups for some of the same families for 10 years, from a child's first visit to the same child's wisdom teeth. She sees most of the emergency cases and keeps the evening slots for people who can't come during office hours.",
       "langs": "Bahasa Malaysia, English",
-      "book": "Dr. Nurul"
+      "book": "Dr. Nurul",
+      "role": "Families, kids and emergencies"
     }
   ],
   "reviews": [
@@ -257,7 +302,10 @@
           "q": "How often should I come?",
           "a": "Every 6 months for most people. If you have gum problems, every 3 to 4 months."
         }
-      ]
+      ],
+      "hook": "A clean, healthy mouth in 40 minutes",
+      "t": "checkup",
+      "kidsImg": "https://images.unsplash.com/photo-1681939282741-9ace0a227977"
     },
     "braces": {
       "nav": "Braces & aligners",
@@ -328,7 +376,9 @@
           "q": "Do braces hurt?",
           "a": "Your teeth ache for 2 to 3 days after each tightening. Paracetamol and soft food help."
         }
-      ]
+      ],
+      "hook": "Straighter teeth, with the full price up front",
+      "t": "braces"
     },
     "emergencies": {
       "nav": "Toothache & emergencies",
@@ -366,7 +416,9 @@
           "q": "Will you pull the tooth out?",
           "a": "Only if it can't be saved. We tell you the options and prices for saving it first."
         }
-      ]
+      ],
+      "hook": "Toothache or a broken tooth? We'll see you today",
+      "t": "pain"
     }
   },
   "about": {
@@ -386,6 +438,14 @@
         "t": "Evenings and Sundays",
         "d": "Open until 9pm on weekdays and on Sunday mornings, so you don't need to take leave."
       }
+    ],
+    "hook": "Two dentists who'll know your name",
+    "story": "Dr. Lim grew up three streets from the clinic. Dr. Nurul trained in Penang and moved to TTDI for her first job. They opened together in 2014 with one rule: patients should know the price, see the same dentist, and never have to take leave for a check-up.",
+    "gallery": [
+      "https://images.unsplash.com/photo-1629909614456-6b1c5c94cecc",
+      "https://images.unsplash.com/photo-1704455306251-b4634215d98f",
+      "https://images.unsplash.com/photo-1728342057953-94bfad8f0e7e",
+      "https://images.unsplash.com/photo-1629909613654-28e377c37b09"
     ]
   },
   "faq": {
@@ -439,11 +499,13 @@
         "q": "What do I bring to my first visit?",
         "a": "Your IC or passport, any recent dental X-rays, and a list of medicines you take."
       }
-    ]
+    ],
+    "hook": "Questions people ask before booking"
   },
   "contact": {
     "title": "Finding the clinic",
-    "lead": "Ground floor, next to the pharmacy, across the road from the wet market."
+    "lead": "Ground floor, next to the pharmacy, across the road from the wet market.",
+    "hook": "Find the clinic"
   },
   "campaigns": [
     {
@@ -514,7 +576,9 @@
             "start": 0,
             "note": "Check-up RM30"
           }
-        ]
+        ],
+        "line": "Catch small problems while they're still small and cheap. Kids from age 2.",
+        "page": "check-ups.html"
       },
       {
         "id": "whitening",
@@ -544,7 +608,9 @@
             "min": 1100,
             "max": 1200
           }
-        ]
+        ],
+        "line": "About two shades lighter in one hour. We check your teeth first.",
+        "page": ""
       },
       {
         "id": "braces",
@@ -585,7 +651,9 @@
             "min": 4800,
             "max": 16000
           }
-        ]
+        ],
+        "line": "See your scan and the full price of every option before you choose.",
+        "page": "braces.html"
       },
       {
         "id": "gap",
@@ -623,7 +691,9 @@
             "min": 1800,
             "max": 3500
           }
-        ]
+        ],
+        "line": "Implant, bridge or denture. We show you all three, with prices.",
+        "page": ""
       },
       {
         "id": "pain",
@@ -662,9 +732,29 @@
             "max": 860
           }
         ],
-        "visitNote": "Includes the RM60 same-day visit. Your dentist tells you the exact fix and price before starting."
+        "visitNote": "Includes the RM60 same-day visit. Your dentist tells you the exact fix and price before starting.",
+        "line": "WhatsApp a photo of it. Most people are seen the same day.",
+        "page": "emergencies.html"
       }
     ],
     "img": "https://images.unsplash.com/photo-1489278353717-f64c6ee8a4d2"
-  }
+  },
+  "trust": [
+    {
+      "k": "4.9 on Google",
+      "v": "from 1,240 reviews"
+    },
+    {
+      "k": "Since 2014",
+      "v": "in the same TTDI shoplot"
+    },
+    {
+      "k": "The same dentist",
+      "v": "every visit, so you never repeat your story"
+    },
+    {
+      "k": "4 languages",
+      "v": "English, BM, Mandarin, Cantonese"
+    }
+  ]
 }

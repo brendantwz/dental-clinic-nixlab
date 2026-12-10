@@ -47,40 +47,105 @@ posthog.register({site:"demo-dental",demo:true});
       <p class="hero__lead" data-field="home.lead">Gentle family dentistry in TTDI. You see the price before we start, and evening and Sunday slots mean no taking leave.</p>
       <div class="actions">
         <a href="#estimate" class="btn btn--cta btn--lg" data-estimate="" data-source="hero">Get my estimate</a>
-        <a href="#prices" class="btn btn--glass btn--lg">See all prices</a>
+        <a href="#treatments" class="btn btn--glass btn--lg">See treatments</a>
       </div>
       <ul class="hero__points"><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-field="home.heroPoints.0">Open until 9pm on weekdays</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-field="home.heroPoints.1">Sundays 10am to 4pm</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-field="home.heroPoints.2">Instalments for braces and aligners</span></li></ul>
     </div>
     <div class="est" id="estimate" data-est tabindex="-1" aria-labelledby="estTitle">
-      <div class="est__media" aria-hidden="true"><img data-est-img src="https://images.unsplash.com/photo-1489278353717-f64c6ee8a4d2?auto=format&fit=crop&crop=faces,entropy&q=70&w=880&h=300" alt="" width="880" height="300"><span class="est__badge" data-est-badge hidden></span></div>
-      <div class="est__head">
-        <h2 class="est__title" id="estTitle" data-field="estimator.title">Your smile estimate</h2>
-        <span class="est__step" data-est-stepnum>Step 1 of 4</span>
-      </div>
-      <div class="est__bar" aria-hidden="true"><span data-est-bar></span></div>
-      <form class="est__body" data-est-form novalidate></form>
-      <div class="est__foot" data-est-foot>
-        <div class="est__price" aria-live="polite">
-          <span class="est__label" data-est-label>Pick a treatment to see the price</span>
-          <span class="est__total"><strong data-est-total></strong><s data-est-was></s></span>
-          <span class="est__save" data-est-save></span>
-        </div>
-        <div class="est__nav">
-          <button type="button" class="btn btn--quiet" data-est-back hidden>Back</button>
-          <button type="button" class="btn btn--ink" data-est-next disabled>Continue</button>
-        </div>
-      </div>
-      <p class="est__hint" data-est-hint hidden></p>
+  <div class="est__media" aria-hidden="true"><img data-est-img src="https://images.unsplash.com/photo-1489278353717-f64c6ee8a4d2?auto=format&fit=crop&crop=faces,entropy&q=72&w=1280&h=260" alt="" width="1280" height="260"><span class="est__badge" data-est-badge hidden></span></div>
+  <div class="est__head">
+    <h2 class="est__title" id="estTitle" data-field="estimator.title">Your smile estimate</h2>
+    <span class="est__step" data-est-stepnum>Step 1 of 4</span>
+  </div>
+  <div class="est__bar" aria-hidden="true"><span data-est-bar></span></div>
+  <form class="est__body" data-est-form novalidate></form>
+  <div class="est__foot" data-est-foot>
+    <div class="est__price" aria-live="polite">
+      <span class="est__label" data-est-label>Pick a treatment to see the price</span>
+      <span class="est__total"><strong data-est-total></strong><s data-est-was></s></span>
+      <span class="est__save" data-est-save></span>
     </div>
+    <div class="est__nav">
+      <button type="button" class="btn btn--quiet" data-est-back hidden>Back</button>
+      <button type="button" class="btn btn--ink" data-est-next disabled>Continue</button>
+    </div>
+    <p class="est__hint" data-est-hint hidden></p>
+  </div>
+</div>
   </div>
 </section>
-
-<section class="prices wrap" id="prices">
+<section class="trust" aria-label="Why patients trust us">
+  <ul class="wrap trust__row"><li><strong data-field="trust.0.k">4.9 on Google</strong><span data-field="trust.0.v">from 1,240 reviews</span></li><li><strong data-field="trust.1.k">Since 2014</strong><span data-field="trust.1.v">in the same TTDI shoplot</span></li><li><strong data-field="trust.2.k">The same dentist</strong><span data-field="trust.2.v">every visit, so you never repeat your story</span></li><li><strong data-field="trust.3.k">4 languages</strong><span data-field="trust.3.v">English, BM, Mandarin, Cantonese</span></li></ul>
+</section>
+<section class="wrap block" id="treatments">
   <div class="sec-head">
-    <h2 data-field="home.priceTitle">What things cost</h2>
-    <p class="muted" data-field="home.priceNote">Prices start from these amounts. Your dentist confirms the final price before any treatment starts. We take cash, cards and DuitNow QR, with monthly instalments for braces and aligners.</p>
-  </div>
-  <div class="pb"><div class="pb__group">
+  <h2 data-field="home.treatTitle">Treatments, priced before you come in</h2>
+  <p class="sec-head__lead" data-field="home.treatLead">Pick one to see your price in the estimator. Your dentist confirms it before anything starts.</p>
+</div>
+  <div class="prods"><article class="prod prod--0">
+    <img src="https://images.unsplash.com/photo-1777331903190-341a3dd0441b?auto=format&fit=crop&crop=faces,entropy&q=72&w=900&h=640" alt="" width="900" height="640" loading="lazy">
+    <span class="prod__offer">12.12: Scaling RM60 instead of RM90</span>
+    <div class="prod__body">
+      <h3>Check-up and clean</h3>
+      <p class="prod__line" data-field="estimator.treatments.0.line">Catch small problems while they're still small and cheap. Kids from age 2.</p>
+      <p class="prod__meta"><strong>from RM130</strong><span>About 40 minutes</span></p>
+      <div class="prod__actions">
+        <a href="index.html?t=checkup#estimate" class="btn btn--cta btn--sm" data-estimate="checkup" data-source="treatments">Get my price</a>
+        <a href="check-ups.html" class="text-link">How it works</a>
+      </div>
+    </div>
+  </article><article class="prod prod--1">
+    <img src="https://images.unsplash.com/photo-1489278353717-f64c6ee8a4d2?auto=format&fit=crop&crop=faces,entropy&q=72&w=900&h=640" alt="" width="900" height="640" loading="lazy">
+    <span class="prod__offer">Year-end glow: In-clinic whitening RM690 instead of RM850</span>
+    <div class="prod__body">
+      <h3>Whiter teeth</h3>
+      <p class="prod__line" data-field="estimator.treatments.1.line">About two shades lighter in one hour. We check your teeth first.</p>
+      <p class="prod__meta"><strong>from RM450</strong><span>1 hour in the clinic</span></p>
+      <div class="prod__actions">
+        <a href="index.html?t=whitening#estimate" class="btn btn--cta btn--sm" data-estimate="whitening" data-source="treatments">Get my price</a>
+        
+      </div>
+    </div>
+  </article><article class="prod prod--2">
+    <img src="https://images.unsplash.com/photo-1720685193964-4529228a33c1?auto=format&fit=crop&crop=faces,entropy&q=72&w=900&h=640" alt="" width="900" height="640" loading="lazy">
+    <span class="prod__offer">Free bite scan: RM500 off clear aligners, bite scan free</span>
+    <div class="prod__body">
+      <h3>Straighter teeth</h3>
+      <p class="prod__line" data-field="estimator.treatments.2.line">See your scan and the full price of every option before you choose.</p>
+      <p class="prod__meta"><strong>from RM4,800</strong><span>9 to 24 months</span></p>
+      <div class="prod__actions">
+        <a href="index.html?t=braces#estimate" class="btn btn--cta btn--sm" data-estimate="braces" data-source="treatments">Get my price</a>
+        <a href="braces.html" class="text-link">How it works</a>
+      </div>
+    </div>
+  </article><article class="prod prod--3">
+    <img src="https://images.unsplash.com/photo-1593022356769-11f762e25ed9?auto=format&fit=crop&crop=faces,entropy&q=72&w=900&h=640" alt="" width="900" height="640" loading="lazy">
+    
+    <div class="prod__body">
+      <h3>Fill a gap</h3>
+      <p class="prod__line" data-field="estimator.treatments.3.line">Implant, bridge or denture. We show you all three, with prices.</p>
+      <p class="prod__meta"><strong>from RM1,800</strong><span>2 to 4 visits</span></p>
+      <div class="prod__actions">
+        <a href="index.html?t=gap#estimate" class="btn btn--cta btn--sm" data-estimate="gap" data-source="treatments">Get my price</a>
+        
+      </div>
+    </div>
+  </article><article class="prod prod--4 prod--urgent">
+    <img src="https://images.unsplash.com/photo-1777445374290-eedda5be8e5b?auto=format&fit=crop&crop=faces,entropy&q=72&w=900&h=640" alt="" width="900" height="640" loading="lazy">
+    
+    <div class="prod__body">
+      <h3>Pain or a broken tooth</h3>
+      <p class="prod__line" data-field="estimator.treatments.4.line">WhatsApp a photo of it. Most people are seen the same day.</p>
+      <p class="prod__meta"><strong>Visit RM60</strong><span>Seen today, most cases</span></p>
+      <div class="prod__actions">
+        <a href="index.html?t=pain#estimate" class="btn btn--cta btn--sm" data-estimate="pain" data-source="treatments">Get seen today</a>
+        <a href="emergencies.html" class="text-link">How it works</a>
+      </div>
+    </div>
+  </article></div>
+  <details class="pb" id="prices">
+  <summary><span>The full price list</span><span class="pb__hint">Every treatment, every price</span></summary>
+  <div class="pb__grid"><div class="pb__group">
     <h3 data-field="prices.0.group">Everyday</h3>
     <ul><li>
       <a href="check-ups.html" class="pb__name" data-field="prices.0.items.0.name">Consultation and check-up</a>
@@ -99,8 +164,7 @@ posthog.register({site:"demo-dental",demo:true});
       <span class="pb__dots" aria-hidden="true"></span>
       <span class="pb__price" data-field="prices.0.items.3.price">from RM100</span>
     </li></ul>
-  </div>
-<div class="pb__group">
+  </div><div class="pb__group">
     <h3 data-field="prices.1.group">Straighter teeth</h3>
     <ul><li>
       <a href="braces.html" class="pb__name" data-field="prices.1.items.0.name">Metal braces</a>
@@ -115,8 +179,7 @@ posthog.register({site:"demo-dental",demo:true});
       <span class="pb__dots" aria-hidden="true"></span>
       <span class="pb__price" data-field="prices.1.items.2.price">from RM9,000</span>
     </li></ul>
-  </div>
-<div class="pb__group">
+  </div><div class="pb__group">
     <h3 data-field="prices.2.group">Pain and emergencies</h3>
     <ul><li>
       <a href="emergencies.html" class="pb__name" data-field="prices.2.items.0.name">Emergency visit, same day</a>
@@ -131,8 +194,7 @@ posthog.register({site:"demo-dental",demo:true});
       <span class="pb__dots" aria-hidden="true"></span>
       <span class="pb__price" data-field="prices.2.items.2.price">from RM650</span>
     </li></ul>
-  </div>
-<div class="pb__group">
+  </div><div class="pb__group">
     <h3 data-field="prices.3.group">Other treatments</h3>
     <ul><li>
       <span class="pb__name" data-field="prices.3.items.0.name">In-clinic whitening</span>
@@ -148,122 +210,234 @@ posthog.register({site:"demo-dental",demo:true});
       <span class="pb__price" data-field="prices.3.items.2.price">from RM1,800</span>
     </li></ul>
   </div></div>
-  <p class="prices__ask">Not on the list? <a href="https://wa.me/60120000000?text=Hi%2C%20how%20much%20is%20" class="link-wa" data-wa-direct data-source="price-ask" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35M12.05 21.8h-.01a9.9 9.9 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.88 9.88 0 0 1 9.88 9.9c0 5.45-4.44 9.88-9.89 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.94L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.17-1.24-6.16-3.48-8.4"/></svg><span>Ask us on WhatsApp</span></a></p>
+  <p class="pb__note"><span data-field="home.priceNote">Prices start from these amounts. Your dentist confirms the final price before any treatment starts. We take cash, cards and DuitNow QR, with monthly instalments for braces and aligners.</span></p>
+</details>
 </section>
-
+<section class="wrap block" id="offers">
+  <div class="sec-head">
+  <h2 data-field="home.offersTitle">Offers running now</h2>
+  
+</div>
+  <div class="deals"><a class="deal" href="index.html?t=checkup#estimate" data-estimate="checkup" data-option="" data-source="offers-section" data-deal="1212">
+    <span class="deal__tag">12.12</span>
+    <strong class="deal__title" data-field="campaigns.0.title">Scaling RM60 instead of RM90</strong>
+    <span class="deal__detail" data-field="campaigns.0.detail">For every adult on a check-up and clean.</span>
+    <span class="deal__foot"><span class="deal__left" data-deal-left="1212"></span><span class="deal__go">See my price</span></span>
+  </a><a class="deal" href="index.html?t=whitening&o=clinic#estimate" data-estimate="whitening" data-option="clinic" data-source="offers-section" data-deal="yearend">
+    <span class="deal__tag">Year-end glow</span>
+    <strong class="deal__title" data-field="campaigns.1.title">In-clinic whitening RM690 instead of RM850</strong>
+    <span class="deal__detail" data-field="campaigns.1.detail">One hour, about two shades lighter. Until 31 December.</span>
+    <span class="deal__foot"><span class="deal__left" data-deal-left="yearend"></span><span class="deal__go">See my price</span></span>
+  </a><a class="deal" href="index.html?t=braces&o=aligners#estimate" data-estimate="braces" data-option="aligners" data-source="offers-section" data-deal="scan">
+    <span class="deal__tag">Free bite scan</span>
+    <strong class="deal__title" data-field="campaigns.2.title">RM500 off clear aligners, bite scan free</strong>
+    <span class="deal__detail" data-field="campaigns.2.detail">For new aligner patients who start before the end of January.</span>
+    <span class="deal__foot"><span class="deal__left" data-deal-left="scan"></span><span class="deal__go">See my price</span></span>
+  </a></div>
+</section>
+<section class="band band--sky">
+  <div class="wrap block">
+    <div class="sec-head">
+  <h2 data-field="home.doctorsTitle">Your two dentists</h2>
+  <p class="sec-head__lead" data-field="home.doctorsLead">You see the same one every time. They remember your teeth, your worries and your kids' names.</p>
+</div>
+    <div class="docs"><article class="doc">
+  <img src="https://images.unsplash.com/photo-1674775372058-c4c8813c6611?auto=format&fit=crop&crop=faces&q=72&w=720&h=880" alt="Dr. Lim Wei Shen" width="720" height="880" loading="lazy">
+  <div class="doc__body">
+    <p class="doc__role">Braces and aligners</p>
+    <h3 data-field="doctors.0.name">Dr. Lim Wei Shen</h3>
+    <p class="doc__creds" data-field="doctors.0.creds">BDS (UM), MClinDent Orthodontics (UK)</p>
+    <p data-field="doctors.0.line">Handles braces and aligners. He'll show you a scan of your bite before you decide anything.</p>
+    <p class="doc__langs"><span>Speaks</span> <span data-field="doctors.0.langs">English, Bahasa Malaysia, Mandarin, Cantonese</span></p>
+    <a href="index.html#estimate" class="btn btn--ghost btn--sm" data-estimate="" data-source="doctor-0"><span>Book with Dr. Lim</span></a>
+  </div>
+</article><article class="doc">
+  <img src="https://images.unsplash.com/photo-1681939282741-9ace0a227977?auto=format&fit=crop&crop=faces&q=72&w=720&h=880" alt="Dr. Nurul Ain Ismail" width="720" height="880" loading="lazy">
+  <div class="doc__body">
+    <p class="doc__role">Families, kids and emergencies</p>
+    <h3 data-field="doctors.1.name">Dr. Nurul Ain Ismail</h3>
+    <p class="doc__creds" data-field="doctors.1.creds">BDS (USM)</p>
+    <p data-field="doctors.1.line">Family and children's dentistry. Patient with nervous kids and nervous adults.</p>
+    <p class="doc__langs"><span>Speaks</span> <span data-field="doctors.1.langs">Bahasa Malaysia, English</span></p>
+    <a href="index.html#estimate" class="btn btn--ghost btn--sm" data-estimate="" data-source="doctor-1"><span>Book with Dr. Nurul</span></a>
+  </div>
+</article></div>
+  </div>
+</section>
+<section class="wrap block" id="first-visit">
+  <div class="sec-head">
+  <h2 data-field="home.stepsTitle">Your first visit, start to finish</h2>
+  
+</div>
+  <ol class="journey"><li class="journey__step">
+    <img src="https://images.unsplash.com/photo-1762625570087-6d98fca29531?auto=format&fit=crop&q=72&w=600&h=440" alt="" width="600" height="440" loading="lazy">
+    <span class="journey__n" aria-hidden="true">1</span>
+    <h3 data-field="home.steps.0.t">Get your estimate</h3>
+    <p data-field="home.steps.0.d">Pick a treatment and a time on this page. We confirm on WhatsApp, usually within 15 minutes.</p>
+  </li><li class="journey__step">
+    <img src="https://images.unsplash.com/photo-1629909614456-6b1c5c94cecc?auto=format&fit=crop&q=72&w=600&h=440" alt="" width="600" height="440" loading="lazy">
+    <span class="journey__n" aria-hidden="true">2</span>
+    <h3 data-field="home.steps.1.t">Arrive</h3>
+    <p data-field="home.steps.1.d">Free parking behind the block after 6pm. A two-minute form at the counter, then straight in.</p>
+  </li><li class="journey__step">
+    <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&q=72&w=600&h=440" alt="" width="600" height="440" loading="lazy">
+    <span class="journey__n" aria-hidden="true">3</span>
+    <h3 data-field="home.steps.2.t">Chat and check</h3>
+    <p data-field="home.steps.2.d">Tell us what's bothering you. Your dentist checks and shows you photos of what they see.</p>
+  </li><li class="journey__step">
+    <img src="https://images.unsplash.com/photo-1667133295311-e6911e6e22db?auto=format&fit=crop&q=72&w=600&h=440" alt="" width="600" height="440" loading="lazy">
+    <span class="journey__n" aria-hidden="true">4</span>
+    <h3 data-field="home.steps.3.t">Your plan and price, in writing</h3>
+    <p data-field="home.steps.3.d">Every option with its price. Nothing starts until you say yes.</p>
+  </li><li class="journey__step">
+    <img src="https://images.unsplash.com/photo-1657470179447-0f5aa16daa91?auto=format&fit=crop&q=72&w=600&h=440" alt="" width="600" height="440" loading="lazy">
+    <span class="journey__n" aria-hidden="true">5</span>
+    <h3 data-field="home.steps.4.t">Treatment and aftercare</h3>
+    <p data-field="home.steps.4.d">Done gently, at your pace. Your dentist messages you the next day to check in.</p>
+  </li></ol>
+</section>
 <section class="reviews" id="reviews">
   <div class="wrap reviews__head">
-    <div>
-      <h2 data-field="home.reviewsTitle">What patients say</h2>
-      <p class="score"><span class="score__num" data-field="site.rating">4.9</span><span class="stars" aria-label="5 out of 5 stars"><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg></span><span class="muted">from <span data-field="site.reviewCount">1,240</span> Google reviews. <span data-field="site.smiles">Over 6,000 patients since 2014</span>.</span></p>
-    </div>
-    <div class="carousel__btns">
-      <button class="icon-btn" data-carousel-prev aria-label="Previous reviews"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg></button>
-      <button class="icon-btn" data-carousel-next aria-label="Next reviews"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></button>
-    </div>
+    <h2 data-field="home.reviewsTitle">What patients say</h2>
+    <p class="score"><span class="score__num" data-field="site.rating">4.9</span><span class="stars" aria-label="5 out of 5 stars"><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg></span><span>from <span data-field="site.reviewCount">1,240</span> Google reviews. <span data-field="site.smiles">Over 6,000 patients since 2014</span>.</span></p>
   </div>
-  <div class="carousel" data-carousel tabindex="0" aria-label="Patient reviews">
-    <figure class="review" data-field-group="reviews.0">
+  <div class="marquee" tabindex="0" aria-label="Patient reviews, row 1">
+    <div class="marquee__track"><figure class="review">
   <span class="stars" aria-label="5 out of 5 stars"><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg></span>
   <blockquote><p data-field="reviews.0.text">My 5-year-old screamed at the last dentist. Dr. Nurul let her hold the mirror and count her own teeth first. She asked when she can go back.</p></blockquote>
-  <figcaption><strong><span data-field="reviews.0.name">Farah Z.</span></strong> <span class="muted"><span data-field="reviews.0.for">Kids' check-up</span>, Google review, <span data-field="reviews.0.when">2 weeks ago</span></span></figcaption>
-</figure>
-<figure class="review" data-field-group="reviews.1">
+  <figcaption><span class="review__av" aria-hidden="true">F</span><span><strong data-field="reviews.0.name">Farah Z.</strong><span class="muted">Kids' check-up, 2 weeks ago</span></span></figcaption>
+</figure><figure class="review">
   <span class="stars" aria-label="5 out of 5 stars"><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg></span>
   <blockquote><p data-field="reviews.1.text">Dr. Lim showed me the scan and the price for aligners and for braces side by side, and said braces would do the job for less. 11 months in and my gap is closed.</p></blockquote>
-  <figcaption><strong><span data-field="reviews.1.name">Jason T.</span></strong> <span class="muted"><span data-field="reviews.1.for">Clear aligners</span>, Google review, <span data-field="reviews.1.when">1 month ago</span></span></figcaption>
-</figure>
-<figure class="review" data-field-group="reviews.2">
+  <figcaption><span class="review__av" aria-hidden="true">J</span><span><strong data-field="reviews.1.name">Jason T.</strong><span class="muted">Clear aligners, 1 month ago</span></span></figcaption>
+</figure><figure class="review">
   <span class="stars" aria-label="5 out of 5 stars"><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg></span>
   <blockquote><p data-field="reviews.2.text">Cracked a molar at dinner on a Thursday. Sent a WhatsApp at 7.40pm and was in the chair by 8.15pm. Price was exactly what the website said.</p></blockquote>
-  <figcaption><strong><span data-field="reviews.2.name">Mei Ling W.</span></strong> <span class="muted"><span data-field="reviews.2.for">Emergency visit</span>, Google review, <span data-field="reviews.2.when">3 weeks ago</span></span></figcaption>
-</figure>
-<figure class="review" data-field-group="reviews.3">
+  <figcaption><span class="review__av" aria-hidden="true">M</span><span><strong data-field="reviews.2.name">Mei Ling W.</strong><span class="muted">Emergency visit, 3 weeks ago</span></span></figcaption>
+</figure><figure class="review">
   <span class="stars" aria-label="5 out of 5 stars"><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg></span>
   <blockquote><p data-field="reviews.3.text">Booked through WhatsApp, got a reply in 10 minutes, came in after work at 7pm. In and out in 35 minutes. Parking at the back is free after 6pm.</p></blockquote>
-  <figcaption><strong><span data-field="reviews.3.name">Arjun K.</span></strong> <span class="muted"><span data-field="reviews.3.for">Scaling</span>, Google review, <span data-field="reviews.3.when">2 months ago</span></span></figcaption>
-</figure>
-<figure class="review" data-field-group="reviews.4">
+  <figcaption><span class="review__av" aria-hidden="true">A</span><span><strong data-field="reviews.3.name">Arjun K.</strong><span class="muted">Scaling, 2 months ago</span></span></figcaption>
+</figure><div class="marquee__dup" aria-hidden="true"><figure class="review">
+  <span class="stars" aria-label="5 out of 5 stars"><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg></span>
+  <blockquote><p data-field="reviews.0.text">My 5-year-old screamed at the last dentist. Dr. Nurul let her hold the mirror and count her own teeth first. She asked when she can go back.</p></blockquote>
+  <figcaption><span class="review__av" aria-hidden="true">F</span><span><strong data-field="reviews.0.name">Farah Z.</strong><span class="muted">Kids' check-up, 2 weeks ago</span></span></figcaption>
+</figure><figure class="review">
+  <span class="stars" aria-label="5 out of 5 stars"><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg></span>
+  <blockquote><p data-field="reviews.1.text">Dr. Lim showed me the scan and the price for aligners and for braces side by side, and said braces would do the job for less. 11 months in and my gap is closed.</p></blockquote>
+  <figcaption><span class="review__av" aria-hidden="true">J</span><span><strong data-field="reviews.1.name">Jason T.</strong><span class="muted">Clear aligners, 1 month ago</span></span></figcaption>
+</figure><figure class="review">
+  <span class="stars" aria-label="5 out of 5 stars"><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg></span>
+  <blockquote><p data-field="reviews.2.text">Cracked a molar at dinner on a Thursday. Sent a WhatsApp at 7.40pm and was in the chair by 8.15pm. Price was exactly what the website said.</p></blockquote>
+  <figcaption><span class="review__av" aria-hidden="true">M</span><span><strong data-field="reviews.2.name">Mei Ling W.</strong><span class="muted">Emergency visit, 3 weeks ago</span></span></figcaption>
+</figure><figure class="review">
+  <span class="stars" aria-label="5 out of 5 stars"><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg></span>
+  <blockquote><p data-field="reviews.3.text">Booked through WhatsApp, got a reply in 10 minutes, came in after work at 7pm. In and out in 35 minutes. Parking at the back is free after 6pm.</p></blockquote>
+  <figcaption><span class="review__av" aria-hidden="true">A</span><span><strong data-field="reviews.3.name">Arjun K.</strong><span class="muted">Scaling, 2 months ago</span></span></figcaption>
+</figure></div></div>
+  </div><div class="marquee marquee--rev" tabindex="0" aria-label="Patient reviews, row 2">
+    <div class="marquee__track"><figure class="review">
   <span class="stars" aria-label="5 out of 5 stars"><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg></span>
   <blockquote><p data-field="reviews.4.text">I was scared of root canal for years. Two visits, no pain, and they told me the total cost before starting. Wish I'd come sooner.</p></blockquote>
-  <figcaption><strong><span data-field="reviews.4.name">Siti A.</span></strong> <span class="muted"><span data-field="reviews.4.for">Root canal</span>, Google review, <span data-field="reviews.4.when">1 month ago</span></span></figcaption>
-</figure>
-<figure class="review" data-field-group="reviews.5">
+  <figcaption><span class="review__av" aria-hidden="true">S</span><span><strong data-field="reviews.4.name">Siti A.</strong><span class="muted">Root canal, 1 month ago</span></span></figcaption>
+</figure><figure class="review">
   <span class="stars" aria-label="5 out of 5 stars"><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg></span>
   <blockquote><p data-field="reviews.5.text">Clear instructions for after the extraction on WhatsApp, and Dr. Nurul messaged the next morning to check on me. Didn't expect that.</p></blockquote>
-  <figcaption><strong><span data-field="reviews.5.name">Daniel C.</span></strong> <span class="muted"><span data-field="reviews.5.for">Wisdom tooth</span>, Google review, <span data-field="reviews.5.when">4 months ago</span></span></figcaption>
-</figure>
-<figure class="review" data-field-group="reviews.6">
+  <figcaption><span class="review__av" aria-hidden="true">D</span><span><strong data-field="reviews.5.name">Daniel C.</strong><span class="muted">Wisdom tooth, 4 months ago</span></span></figcaption>
+</figure><figure class="review">
   <span class="stars" aria-label="5 out of 5 stars"><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg></span>
   <blockquote><p data-field="reviews.6.text">Two shades lighter in one hour for my sister's wedding. They told me honestly it won't last forever if I keep drinking teh tarik.</p></blockquote>
-  <figcaption><strong><span data-field="reviews.6.name">Priya R.</span></strong> <span class="muted"><span data-field="reviews.6.for">Whitening</span>, Google review, <span data-field="reviews.6.when">5 days ago</span></span></figcaption>
-</figure>
-<figure class="review" data-field-group="reviews.7">
+  <figcaption><span class="review__av" aria-hidden="true">P</span><span><strong data-field="reviews.6.name">Priya R.</strong><span class="muted">Whitening, 5 days ago</span></span></figcaption>
+</figure><figure class="review">
   <span class="stars" aria-label="5 out of 5 stars"><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg></span>
   <blockquote><p data-field="reviews.7.text">We bring all four kids on a Sunday morning in one go. They space the slots so we're done before lunch.</p></blockquote>
-  <figcaption><strong><span data-field="reviews.7.name">Hafiz M.</span></strong> <span class="muted"><span data-field="reviews.7.for">Family check-ups</span>, Google review, <span data-field="reviews.7.when">2 months ago</span></span></figcaption>
-</figure>
+  <figcaption><span class="review__av" aria-hidden="true">H</span><span><strong data-field="reviews.7.name">Hafiz M.</strong><span class="muted">Family check-ups, 2 months ago</span></span></figcaption>
+</figure><div class="marquee__dup" aria-hidden="true"><figure class="review">
+  <span class="stars" aria-label="5 out of 5 stars"><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg></span>
+  <blockquote><p data-field="reviews.4.text">I was scared of root canal for years. Two visits, no pain, and they told me the total cost before starting. Wish I'd come sooner.</p></blockquote>
+  <figcaption><span class="review__av" aria-hidden="true">S</span><span><strong data-field="reviews.4.name">Siti A.</strong><span class="muted">Root canal, 1 month ago</span></span></figcaption>
+</figure><figure class="review">
+  <span class="stars" aria-label="5 out of 5 stars"><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg></span>
+  <blockquote><p data-field="reviews.5.text">Clear instructions for after the extraction on WhatsApp, and Dr. Nurul messaged the next morning to check on me. Didn't expect that.</p></blockquote>
+  <figcaption><span class="review__av" aria-hidden="true">D</span><span><strong data-field="reviews.5.name">Daniel C.</strong><span class="muted">Wisdom tooth, 4 months ago</span></span></figcaption>
+</figure><figure class="review">
+  <span class="stars" aria-label="5 out of 5 stars"><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg></span>
+  <blockquote><p data-field="reviews.6.text">Two shades lighter in one hour for my sister's wedding. They told me honestly it won't last forever if I keep drinking teh tarik.</p></blockquote>
+  <figcaption><span class="review__av" aria-hidden="true">P</span><span><strong data-field="reviews.6.name">Priya R.</strong><span class="muted">Whitening, 5 days ago</span></span></figcaption>
+</figure><figure class="review">
+  <span class="stars" aria-label="5 out of 5 stars"><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg></span>
+  <blockquote><p data-field="reviews.7.text">We bring all four kids on a Sunday morning in one go. They space the slots so we're done before lunch.</p></blockquote>
+  <figcaption><span class="review__av" aria-hidden="true">H</span><span><strong data-field="reviews.7.name">Hafiz M.</strong><span class="muted">Family check-ups, 2 months ago</span></span></figcaption>
+</figure></div></div>
   </div>
 </section>
-
-<section class="doctors wrap">
-  <h2 data-field="home.doctorsTitle">Your two dentists</h2>
-  <div class="doctors__grid">
-    <article class="doc">
-      <img src="https://images.unsplash.com/photo-1674775372058-c4c8813c6611?auto=format&fit=crop&q=80&w=600&h=750" alt="Dr. Lim Wei Shen" width="600" height="750" loading="lazy">
-      <div>
-        <h3 data-field="doctors.0.name">Dr. Lim Wei Shen</h3>
-        <p class="muted small" data-field="doctors.0.creds">BDS (UM), MClinDent Orthodontics (UK)</p>
-        <p data-field="doctors.0.line">Handles braces and aligners. He'll show you a scan of your bite before you decide anything.</p>
-        <a href="about.html" class="text-link">More about Dr. Lim</a>
-      </div>
-    </article>
-<article class="doc">
-      <img src="https://images.unsplash.com/photo-1681939282781-341ac4f61996?auto=format&fit=crop&q=80&w=600&h=750" alt="Dr. Nurul Ain Ismail" width="600" height="750" loading="lazy">
-      <div>
-        <h3 data-field="doctors.1.name">Dr. Nurul Ain Ismail</h3>
-        <p class="muted small" data-field="doctors.1.creds">BDS (USM)</p>
-        <p data-field="doctors.1.line">Family and children's dentistry. Patient with nervous kids and nervous adults.</p>
-        <a href="about.html" class="text-link">More about Dr. Nurul</a>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section class="visit wrap">
-  <h2 data-field="home.visitTitle">Finding us</h2>
-  <div class="visit__grid">
-    <div>
-      <p data-field="site.address">22-1, Jalan Datuk Sulaiman 7, Taman Tun Dr Ismail, 60000 Kuala Lumpur</p>
-      <p class="muted" data-field="site.parking">Free parking behind the block after 6pm and all day Sunday. Daytime street parking is RM1/hour (pay with Flexi Parking).</p>
-      <p class="muted" data-field="site.transit">TTDI MRT station, 8 minutes on foot. Take Exit B and walk past the wet market.</p>
-      <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&query=Taman%20Tun%20Dr%20Ismail%2C%20Kuala%20Lumpur" target="_blank" rel="noopener" data-directions data-source="home">Get directions</a>
-    </div>
-    <div><table class="hours">
+<section class="wrap block visit" id="visit">
+  <div class="visit__gallery"><img src="https://images.unsplash.com/photo-1629909614456-6b1c5c94cecc?auto=format&fit=crop&q=72&w=1000&h=760" alt="Inside the clinic" width="1000" height="760" loading="lazy"><img src="https://images.unsplash.com/photo-1704455306251-b4634215d98f?auto=format&fit=crop&q=72&w=600&h=600" alt="" width="600" height="600" loading="lazy"><img src="https://images.unsplash.com/photo-1728342057953-94bfad8f0e7e?auto=format&fit=crop&q=72&w=600&h=600" alt="" width="600" height="600" loading="lazy"><img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=72&w=600&h=600" alt="" width="600" height="600" loading="lazy"></div>
+  <div class="visit__info">
+    <h2 data-field="home.clinicTitle">Come and see us</h2>
+    <p class="visit__open"><span class="open-now" data-open-now aria-live="polite"><span class="dot"></span><span data-open-text>Opening hours</span></span></p>
+    <dl class="facts">
+      <div><dt>Address</dt><dd data-field="site.address">22-1, Jalan Datuk Sulaiman 7, Taman Tun Dr Ismail, 60000 Kuala Lumpur</dd></div>
+      <div><dt>Parking</dt><dd data-field="site.parking">Free parking behind the block after 6pm and all day Sunday. Daytime street parking is RM1/hour (pay with Flexi Parking).</dd></div>
+      <div><dt>By MRT</dt><dd data-field="site.transit">TTDI MRT station, 8 minutes on foot. Take Exit B and walk past the wet market.</dd></div>
+    </dl>
+    <table class="hours">
   <tr data-dow="1,2,3,4,5"><th scope="row"><span data-field="site.hours.0.days">Monday to Friday</span></th><td>9am to 9pm</td></tr>
   <tr data-dow="6"><th scope="row"><span data-field="site.hours.1.days">Saturday</span></th><td>9am to 6pm</td></tr>
   <tr data-dow="0"><th scope="row"><span data-field="site.hours.2.days">Sunday</span></th><td>10am to 4pm</td></tr>
 </table>
-<p class="small muted"><span data-field="site.holidayNote">Closed on the first day of Hari Raya, Chinese New Year and Deepavali. Other public holidays: Sunday hours.</span></p></div>
+<p class="small muted"><span data-field="site.holidayNote">Closed on the first day of Hari Raya, Chinese New Year and Deepavali. Other public holidays: Sunday hours.</span></p>
+    <div class="actions"><a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&query=Taman%20Tun%20Dr%20Ismail%2C%20Kuala%20Lumpur" target="_blank" rel="noopener" data-directions data-source="visit">Get directions</a><a href="index.html#estimate" class="btn btn--cta" data-estimate="" data-source="visit"><span>Get my estimate</span></a></div>
   </div>
+</section>
+<section class="wrap block faq-block">
+  <div class="faq-block__side">
+    <h2>Before you book</h2>
+    <p class="muted">Still unsure? The estimator answers the price question in a minute, and we reply on WhatsApp within 15 minutes.</p>
+    <a href="faq.html" class="text-link">All questions</a>
+  </div>
+  <div class="faq-block__list"><details class="qa">
+  <summary><span data-field="faq.items.0.q">How much is a check-up?</span></summary>
+  <p data-field="faq.items.0.a">RM40 for the consultation and check-up, RM90 for scaling and polishing, RM30 for children under 12. X-rays are RM35 and only when needed.</p>
+</details>
+<details class="qa">
+  <summary><span data-field="faq.items.1.q">Do you accept insurance or company panels?</span></summary>
+  <p data-field="faq.items.1.a">We're a panel clinic for several company dental plans. Send us your company name on WhatsApp and we'll check. For insurance, we give you an itemised receipt to claim.</p>
+</details>
+<details class="qa">
+  <summary><span data-field="faq.items.2.q">Can I pay in instalments?</span></summary>
+  <p data-field="faq.items.2.a">For braces and aligners, yes: a deposit, then monthly payments with no interest. Other treatments are paid on the day by cash, card or DuitNow QR.</p>
+</details>
+<details class="qa">
+  <summary><span data-field="faq.items.3.q">Will it hurt?</span></summary>
+  <p data-field="faq.items.3.a">Check-ups and scaling shouldn't hurt. For fillings, root canals and extractions we numb the area first. Tell us if you're nervous and we'll go slower and explain each step.</p>
+</details>
+<details class="qa">
+  <summary><span data-field="faq.items.4.q">How do I book?</span></summary>
+  <p data-field="faq.items.4.a">WhatsApp us with the day and time you prefer. We usually reply within 15 minutes during opening hours.</p>
+</details></div>
 </section>
 </main>
 <footer class="foot">
+  <div class="wrap foot__cta">
+    <p class="foot__big">Know your price before you walk in</p>
+    <a href="index.html#estimate" class="btn btn--cta btn--lg" data-estimate="" data-source="footer"><span>Get my estimate</span></a>
+  </div>
   <div class="wrap foot__grid">
     <div>
-      <p class="brand">Lim &amp; Ismail Family Dental</p>
+      <p class="brand"><span class="brand__mark" aria-hidden="true"></span>Lim &amp; Ismail Family Dental</p>
       <p class="muted" data-field="site.address">22-1, Jalan Datuk Sulaiman 7, Taman Tun Dr Ismail, 60000 Kuala Lumpur</p>
       <p><a href="tel:0377001234" data-tel data-source="footer">03-7700 1234</a><br><a href="mailto:hello@limismaildental.my">hello@limismaildental.my</a></p>
     </div>
     <div><p class="foot__label">Opening hours</p><p class="foot__hours"><span>Monday to Friday</span> <span>9am to 9pm</span></p><p class="foot__hours"><span>Saturday</span> <span>9am to 6pm</span></p><p class="foot__hours"><span>Sunday</span> <span>10am to 4pm</span></p></div>
-    <nav class="foot__nav" aria-label="Footer"><a href="index.html">Home</a><a href="check-ups.html">Check-ups</a><a href="braces.html">Braces</a><a href="emergencies.html">Emergencies</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="contact.html">Find us</a></nav>
+    <nav class="foot__nav" aria-label="Footer"><p class="foot__label">Pages</p><a href="index.html">Home</a><a href="check-ups.html">Check-ups</a><a href="braces.html">Braces</a><a href="emergencies.html">Emergencies</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="contact.html">Find us</a></nav>
   </div>
   <p class="wrap demo-note" data-field="site.demoNote">Demo site by Nixlab. Lim &amp; Ismail Family Dental is not a real clinic.</p>
 </footer>
 <a href="index.html#estimate" class="fab" data-estimate="" data-source="floating"><span>Get my estimate</span></a>
 <script>window.SITE={"wa":"60120000000","demo":true,"hours":[{"days":"Monday to Friday","open":"09:00","close":"21:00","dow":[1,2,3,4,5]},{"days":"Saturday","open":"09:00","close":"18:00","dow":[6]},{"days":"Sunday","open":"10:00","close":"16:00","dow":[0]}],"name":"Lim & Ismail Family Dental","campaigns":[{"id":"1212","label":"12.12","title":"Scaling RM60 instead of RM90","detail":"For every adult on a check-up and clean.","treatment":"checkup","save":30,"per":"adults","ends":"2026-12-14T23:59:00+08:00","demoDays":3},{"id":"yearend","label":"Year-end glow","title":"In-clinic whitening RM690 instead of RM850","detail":"One hour, about two shades lighter. Until 31 December.","treatment":"whitening","option":"clinic","save":160,"ends":"2026-12-31T23:59:00+08:00","demoDays":12},{"id":"scan","label":"Free bite scan","title":"RM500 off clear aligners, bite scan free","detail":"For new aligner patients who start before the end of January.","treatment":"braces","option":"aligners","save":500,"ends":"2027-01-31T23:59:00+08:00","demoDays":30}]};</script>
 <script src="assets/js/site.js" defer></script>
-<script>window.EST={"title":"Your smile estimate","note":"Prices are a guide. Your dentist confirms the final price before anything starts.","steps":["What would you like to sort out?","A few details","When suits you?","Where should we send your estimate?"],"submit":"I'm ready for a big smile","treatments":[{"id":"checkup","name":"Check-up and clean","short":"Check-up","img":"https://images.unsplash.com/photo-1777331903190-341a3dd0441b","time":"About 40 minutes","counts":[{"id":"adults","label":"Adults","min":130,"max":165,"start":1,"note":"Check-up RM40 + scaling RM90. X-rays RM35 only if needed."},{"id":"kids","label":"Kids under 12","min":30,"max":30,"start":0,"note":"Check-up RM30"}]},{"id":"whitening","name":"Whiter teeth","short":"Whitening","img":"https://images.unsplash.com/photo-1489278353717-f64c6ee8a4d2","time":"1 hour in the clinic","options":[{"id":"clinic","label":"In-clinic whitening","sub":"1 hour, about 2 shades","min":850,"max":850},{"id":"home","label":"Take-home trays","sub":"2 weeks, at your own pace","min":450,"max":550},{"id":"both","label":"Both, for a big day","sub":"Clinic first, trays to keep it up","min":1100,"max":1200}]},{"id":"braces","name":"Straighter teeth","short":"Braces","img":"https://images.unsplash.com/photo-1720685193964-4529228a33c1","time":"9 to 24 months","monthly":{"deposit":1200,"months":18},"options":[{"id":"metal","label":"Metal braces","sub":"Any case, lowest cost","min":4800,"max":6500},{"id":"ceramic","label":"Ceramic braces","sub":"Tooth-coloured, barely seen","min":6500,"max":8500},{"id":"aligners","label":"Clear aligners","sub":"Almost invisible, removable","min":9000,"max":16000},{"id":"unsure","label":"Not sure yet","sub":"Dr. Lim scans and compares","min":4800,"max":16000}]},{"id":"gap","name":"Fill a gap","short":"Missing tooth","img":"https://images.unsplash.com/photo-1593022356769-11f762e25ed9","time":"2 to 4 visits","qty":{"label":"How many teeth?","min":1,"max":6,"start":1},"options":[{"id":"implant","label":"Implant","sub":"Fixed, feels like your own","min":5500,"max":7500,"perTooth":true},{"id":"bridge","label":"Bridge","sub":"Fixed, uses the teeth beside","min":2400,"max":3600,"perTooth":true},{"id":"denture","label":"Denture","sub":"Removable, lowest cost","min":1800,"max":3500}]},{"id":"pain","name":"Pain or a broken tooth","short":"Toothache","img":"https://images.unsplash.com/photo-1777445374290-eedda5be8e5b","time":"Seen today, most cases","urgent":true,"options":[{"id":"ache","label":"Toothache","sub":"Sharp or throbbing","min":160,"max":1260},{"id":"broken","label":"Broken or chipped","sub":"Tooth or filling","min":160,"max":710},{"id":"swelling","label":"Swollen gum or face","sub":"Get seen today","min":60,"max":410},{"id":"wisdom","label":"Wisdom tooth","sub":"Pain at the back","min":180,"max":860}],"visitNote":"Includes the RM60 same-day visit. Your dentist tells you the exact fix and price before starting."}],"img":"https://images.unsplash.com/photo-1489278353717-f64c6ee8a4d2"};</script>
+<script>window.EST={"title":"Your smile estimate","note":"Prices are a guide. Your dentist confirms the final price before anything starts.","steps":["What would you like to sort out?","A few details","When suits you?","Where should we send your estimate?"],"submit":"I'm ready for a big smile","treatments":[{"id":"checkup","name":"Check-up and clean","short":"Check-up","img":"https://images.unsplash.com/photo-1777331903190-341a3dd0441b","time":"About 40 minutes","counts":[{"id":"adults","label":"Adults","min":130,"max":165,"start":1,"note":"Check-up RM40 + scaling RM90. X-rays RM35 only if needed."},{"id":"kids","label":"Kids under 12","min":30,"max":30,"start":0,"note":"Check-up RM30"}],"line":"Catch small problems while they're still small and cheap. Kids from age 2.","page":"check-ups.html"},{"id":"whitening","name":"Whiter teeth","short":"Whitening","img":"https://images.unsplash.com/photo-1489278353717-f64c6ee8a4d2","time":"1 hour in the clinic","options":[{"id":"clinic","label":"In-clinic whitening","sub":"1 hour, about 2 shades","min":850,"max":850},{"id":"home","label":"Take-home trays","sub":"2 weeks, at your own pace","min":450,"max":550},{"id":"both","label":"Both, for a big day","sub":"Clinic first, trays to keep it up","min":1100,"max":1200}],"line":"About two shades lighter in one hour. We check your teeth first.","page":""},{"id":"braces","name":"Straighter teeth","short":"Braces","img":"https://images.unsplash.com/photo-1720685193964-4529228a33c1","time":"9 to 24 months","monthly":{"deposit":1200,"months":18},"options":[{"id":"metal","label":"Metal braces","sub":"Any case, lowest cost","min":4800,"max":6500},{"id":"ceramic","label":"Ceramic braces","sub":"Tooth-coloured, barely seen","min":6500,"max":8500},{"id":"aligners","label":"Clear aligners","sub":"Almost invisible, removable","min":9000,"max":16000},{"id":"unsure","label":"Not sure yet","sub":"Dr. Lim scans and compares","min":4800,"max":16000}],"line":"See your scan and the full price of every option before you choose.","page":"braces.html"},{"id":"gap","name":"Fill a gap","short":"Missing tooth","img":"https://images.unsplash.com/photo-1593022356769-11f762e25ed9","time":"2 to 4 visits","qty":{"label":"How many teeth?","min":1,"max":6,"start":1},"options":[{"id":"implant","label":"Implant","sub":"Fixed, feels like your own","min":5500,"max":7500,"perTooth":true},{"id":"bridge","label":"Bridge","sub":"Fixed, uses the teeth beside","min":2400,"max":3600,"perTooth":true},{"id":"denture","label":"Denture","sub":"Removable, lowest cost","min":1800,"max":3500}],"line":"Implant, bridge or denture. We show you all three, with prices.","page":""},{"id":"pain","name":"Pain or a broken tooth","short":"Toothache","img":"https://images.unsplash.com/photo-1777445374290-eedda5be8e5b","time":"Seen today, most cases","urgent":true,"options":[{"id":"ache","label":"Toothache","sub":"Sharp or throbbing","min":160,"max":1260},{"id":"broken","label":"Broken or chipped","sub":"Tooth or filling","min":160,"max":710},{"id":"swelling","label":"Swollen gum or face","sub":"Get seen today","min":60,"max":410},{"id":"wisdom","label":"Wisdom tooth","sub":"Pain at the back","min":180,"max":860}],"visitNote":"Includes the RM60 same-day visit. Your dentist tells you the exact fix and price before starting.","line":"WhatsApp a photo of it. Most people are seen the same day.","page":"emergencies.html"}],"img":"https://images.unsplash.com/photo-1489278353717-f64c6ee8a4d2"};</script>
 <script src="assets/js/estimator.js" defer></script>
 </body>
 </html>

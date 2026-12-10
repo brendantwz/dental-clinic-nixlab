@@ -55,18 +55,7 @@ const hoursTable = () => `<table class="hours">
 <p class="small muted">${f("site.holidayNote", S.holidayNote)}</p>`;
 function fmtT(t) { const [h, m] = t.split(":").map(Number); const ap = h >= 12 ? "pm" : "am"; const hh = h % 12 || 12; return m ? `${hh}.${String(m).padStart(2, "0")}${ap}` : `${hh}${ap}`; }
 
-const reviewCard = (r, i) => `<figure class="review" data-field-group="reviews.${i}">
-  ${stars()}
-  <blockquote>${f(`reviews.${i}.text`, r.text, "p")}</blockquote>
-  <figcaption><strong>${f(`reviews.${i}.name`, r.name)}</strong> <span class="muted">${f(`reviews.${i}.for`, r.for)}, Google review, ${f(`reviews.${i}.when`, r.when)}</span></figcaption>
-</figure>`;
-
-const qa = (items, base) => items.map((x, i) => `<details class="qa">
-  <summary>${f(`${base}.${i}.q`, x.q)}</summary>
-  ${f(`${base}.${i}.a`, x.a, "p")}
-</details>`).join("\n");
-
-function layout({ file, title, desc, body, schema = "", over = false, preload = "", scripts = "" }) {
+function layout({ file, title, desc, body, schema = "", over = false, preload = "", footCta = true }) {
   const nav = NAV.map(([href, label]) => `<a href="${href}"${href === file ? ' aria-current="page"' : ""}>${esc(label)}</a>`).join("");
   const ph = PH_KEY ? `<script>
 !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset identify alias people.set people.set_once set_config".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
@@ -111,62 +100,211 @@ ${ph}
 ${body}
 </main>
 <footer class="foot">
+  ${footCta ? `<div class="wrap foot__cta">
+    <p class="foot__big">${esc(C.home.ctaTitle)}</p>
+    ${waBtn("Get my estimate", { source: "footer", cls: "btn btn--cta btn--lg" })}
+  </div>` : ""}
   <div class="wrap foot__grid">
     <div>
-      <p class="brand">${esc(S.name)}</p>
+      <p class="brand"><span class="brand__mark" aria-hidden="true"></span>${esc(S.name)}</p>
       <p class="muted" data-field="site.address">${esc(S.address)}</p>
       <p><a href="tel:${S.phone.replace(/\D/g, "")}" data-tel data-source="footer">${esc(S.phone)}</a><br><a href="mailto:${S.email}">${esc(S.email)}</a></p>
     </div>
     <div><p class="foot__label">Opening hours</p>${S.hours.map((h) => `<p class="foot__hours"><span>${esc(h.days)}</span> <span>${fmtT(h.open)} to ${fmtT(h.close)}</span></p>`).join("")}</div>
-    <nav class="foot__nav" aria-label="Footer">${NAV.map(([h, l]) => `<a href="${h}">${esc(l)}</a>`).join("")}</nav>
+    <nav class="foot__nav" aria-label="Footer"><p class="foot__label">Pages</p>${NAV.map(([h, l]) => `<a href="${h}">${esc(l)}</a>`).join("")}</nav>
   </div>
   ${S.demo ? `<p class="wrap demo-note" data-field="site.demoNote">${esc(S.demoNote)}</p>` : ""}
 </footer>
 ${waBtn("Get my estimate", { source: "floating", cls: "fab" })}
 <script>window.SITE=${JSON.stringify({ wa: S.whatsapp, demo: S.demo, hours: S.hours, name: S.name, campaigns: C.campaigns || [] })};</script>
 <script src="assets/js/site.js" defer></script>
-${scripts}
+<script>window.EST=${JSON.stringify(C.estimator)};</script>
+<script src="assets/js/estimator.js" defer></script>
 </body>
 </html>
 `;
 }
 
 // ── Pages ──
-const pageHead = (key, p, extra = "") => `<section class="page-head wrap">
-  <div class="page-head__text">
-    <p class="crumb"><a href="index.html">Home</a> / ${esc(p.nav || p.title)}</p>
-    ${f(`${key}.title`, p.title, "h1")}
-    ${f(`${key}.lead`, p.lead, "p", "lead")}
-    ${p.price ? `<ul class="chips">${p.price.split(" · ").map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
-    <div class="actions">${waBtn("Book on WhatsApp", { reason: p.reason || "", source: `${key}-head` })}${extra}</div>
+const img = (src, w, h, extra = "") => `${src.split("?")[0]}?auto=format&fit=crop${extra}&q=72&w=${w}${h ? `&h=${h}` : ""}`;
+const T = C.estimator.treatments;
+const offerFor = (id) => (C.campaigns || []).find((c) => c.treatment === id);
+const minPrice = (t) => (t.counts ? t.counts[0].min : Math.min(...t.options.map((o) => o.min)));
+const rm = (n) => `RM${n.toLocaleString("en-MY")}`;
+const tick = `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
+
+// The Smile Estimator card. One per page; preset = treatment preselected on load.
+const estCard = (preset = "") => {
+  const E = C.estimator;
+  return `<div class="est" id="estimate" data-est${preset ? ` data-preset="${preset}"` : ""} tabindex="-1" aria-labelledby="estTitle">
+  <div class="est__media" aria-hidden="true"><img data-est-img src="${img(E.img, 1280, 260, "&crop=faces,entropy")}" alt="" width="1280" height="260"><span class="est__badge" data-est-badge hidden></span></div>
+  <div class="est__head">
+    <h2 class="est__title" id="estTitle" data-field="estimator.title">${esc(E.title)}</h2>
+    <span class="est__step" data-est-stepnum>Step 1 of 4</span>
   </div>
-  ${p.photo ? `<img class="page-head__img" src="${p.photo}" alt="" width="1000" height="750" fetchpriority="high">` : ""}
+  <div class="est__bar" aria-hidden="true"><span data-est-bar></span></div>
+  <form class="est__body" data-est-form novalidate></form>
+  <div class="est__foot" data-est-foot>
+    <div class="est__price" aria-live="polite">
+      <span class="est__label" data-est-label>Pick a treatment to see the price</span>
+      <span class="est__total"><strong data-est-total></strong><s data-est-was></s></span>
+      <span class="est__save" data-est-save></span>
+    </div>
+    <div class="est__nav">
+      <button type="button" class="btn btn--quiet" data-est-back hidden>Back</button>
+      <button type="button" class="btn btn--ink" data-est-next disabled>Continue</button>
+    </div>
+    <p class="est__hint" data-est-hint hidden></p>
+  </div>
+</div>`;
+};
+
+// Estimator band for inner pages: the same lead form, preselected for the page.
+const estBand = (preset, title, lead, points) => `<section class="band band--ink est-band" aria-label="Get your estimate">
+  <div class="wrap est-band__grid">
+    <div class="est-band__copy">
+      <h2>${esc(title)}</h2>
+      <p class="band__lead">${esc(lead)}</p>
+      <ul class="ticks">${points.map((p) => `<li>${tick}<span>${esc(p)}</span></li>`).join("")}</ul>
+    </div>
+    ${estCard(preset)}
+  </div>
 </section>`;
 
-function home() {
-  const H = C.home;
-  const priceBoard = C.prices.map((g, gi) => `<div class="pb__group">
+const secHead = (title, lead = "", path = "") => `<div class="sec-head">
+  <h2${path ? ` data-field="${path}Title"` : ""}>${esc(title)}</h2>
+  ${lead ? `<p class="sec-head__lead"${path ? ` data-field="${path}Lead"` : ""}>${esc(lead)}</p>` : ""}
+</div>`;
+
+const trustStrip = () => `<section class="trust" aria-label="Why patients trust us">
+  <ul class="wrap trust__row">${C.trust.map((x, i) => `<li><strong data-field="trust.${i}.k">${esc(x.k)}</strong><span data-field="trust.${i}.v">${esc(x.v)}</span></li>`).join("")}</ul>
+</section>`;
+
+// Treatments as products: photo, promise, price, time, one action.
+const treatCard = (t, i) => {
+  const c = offerFor(t.id);
+  return `<article class="prod prod--${i}${t.urgent ? " prod--urgent" : ""}">
+    <img src="${img(t.img, 900, 640, "&crop=faces,entropy")}" alt="" width="900" height="640" loading="lazy">
+    ${c ? `<span class="prod__offer">${esc(c.label)}: ${esc(c.title)}</span>` : ""}
+    <div class="prod__body">
+      <h3>${esc(t.name)}</h3>
+      <p class="prod__line" data-field="estimator.treatments.${i}.line">${esc(t.line)}</p>
+      <p class="prod__meta"><strong>${t.urgent ? "Visit RM60" : `from ${rm(minPrice(t))}`}</strong><span>${esc(t.time)}</span></p>
+      <div class="prod__actions">
+        <a href="${estHref(t.id)}" class="btn btn--cta btn--sm" data-estimate="${t.id}" data-source="treatments">${t.urgent ? "Get seen today" : "Get my price"}</a>
+        ${t.page ? `<a href="${t.page}" class="text-link">How it works</a>` : ""}
+      </div>
+    </div>
+  </article>`;
+};
+
+const offersSection = () => (C.campaigns || []).length ? `<section class="wrap block" id="offers">
+  ${secHead(C.home.offersTitle, "", "home.offers")}
+  <div class="deals">${C.campaigns.map((c, i) => `<a class="deal" href="${estHref(c.treatment, c.option || "")}" data-estimate="${c.treatment}" data-option="${c.option || ""}" data-source="offers-section" data-deal="${c.id}">
+    <span class="deal__tag">${esc(c.label)}</span>
+    <strong class="deal__title" data-field="campaigns.${i}.title">${esc(c.title)}</strong>
+    <span class="deal__detail" data-field="campaigns.${i}.detail">${esc(c.detail)}</span>
+    <span class="deal__foot"><span class="deal__left" data-deal-left="${c.id}"></span><span class="deal__go">See my price</span></span>
+  </a>`).join("")}</div>
+</section>` : "";
+
+const priceBoard = () => `<details class="pb" id="prices">
+  <summary><span>${esc(C.home.pricesTitle)}</span><span class="pb__hint">Every treatment, every price</span></summary>
+  <div class="pb__grid">${C.prices.map((g, gi) => `<div class="pb__group">
     ${f(`prices.${gi}.group`, g.group, "h3")}
     <ul>${g.items.map((it, ii) => `<li>
       ${it.page ? `<a href="${it.page}" class="pb__name" data-field="prices.${gi}.items.${ii}.name">${esc(it.name)}</a>` : `<span class="pb__name" data-field="prices.${gi}.items.${ii}.name">${esc(it.name)}</span>`}
       <span class="pb__dots" aria-hidden="true"></span>
       ${f(`prices.${gi}.items.${ii}.price`, it.price, "span", "pb__price")}
     </li>`).join("")}</ul>
-  </div>`).join("\n");
+  </div>`).join("")}</div>
+  <p class="pb__note">${f("home.priceNote", C.home.priceNote)}</p>
+</details>`;
 
+const doctorCards = (full = false) => `<div class="docs">${C.doctors.map((d, i) => `<article class="doc">
+  <img src="${img(d.photo, 720, 880, "&crop=faces")}" alt="${esc(d.name)}" width="720" height="880" loading="lazy">
+  <div class="doc__body">
+    <p class="doc__role">${esc(d.role)}</p>
+    ${f(`doctors.${i}.name`, d.name, "h3")}
+    ${f(`doctors.${i}.creds`, d.creds, "p", "doc__creds")}
+    ${f(`doctors.${i}.${full ? "bio" : "line"}`, full ? d.bio : d.line, "p")}
+    <p class="doc__langs"><span>Speaks</span> ${f(`doctors.${i}.langs`, d.langs)}</p>
+    ${waBtn(`Book with ${d.book}`, { source: `doctor-${i}`, cls: "btn btn--ghost btn--sm" })}
+  </div>
+</article>`).join("")}</div>`;
+
+const visitSteps = () => `<section class="wrap block" id="first-visit">
+  ${secHead(C.home.stepsTitle, "", "home.steps")}
+  <ol class="journey">${C.home.steps.map((s, i) => `<li class="journey__step">
+    <img src="${img(s.img, 600, 440)}" alt="" width="600" height="440" loading="lazy">
+    <span class="journey__n" aria-hidden="true">${i + 1}</span>
+    ${f(`home.steps.${i}.t`, s.t, "h3")}
+    ${f(`home.steps.${i}.d`, s.d, "p")}
+  </li>`).join("")}</ol>
+</section>`;
+
+const reviewCard = (r, i) => `<figure class="review">
+  ${stars()}
+  <blockquote>${f(`reviews.${i}.text`, r.text, "p")}</blockquote>
+  <figcaption><span class="review__av" aria-hidden="true">${esc(r.name[0])}</span><span><strong data-field="reviews.${i}.name">${esc(r.name)}</strong><span class="muted">${esc(r.for)}, ${esc(r.when)}</span></span></figcaption>
+</figure>`;
+
+// Two rows moving in opposite directions; pause on hover. Reduced motion: a still row you can scroll.
+const reviewsMarquee = () => {
+  const half = Math.ceil(C.reviews.length / 2);
+  const rows = [C.reviews.slice(0, half).map((r, i) => [r, i]), C.reviews.slice(half).map((r, i) => [r, i + half])];
+  return `<section class="reviews" id="reviews">
+  <div class="wrap reviews__head">
+    <h2 data-field="home.reviewsTitle">${esc(C.home.reviewsTitle)}</h2>
+    <p class="score"><span class="score__num" data-field="site.rating">${S.rating}</span>${stars()}<span>from <span data-field="site.reviewCount">${S.reviewCount}</span> Google reviews. <span data-field="site.smiles">${esc(S.smiles)}</span>.</span></p>
+  </div>
+  ${rows.map((row, ri) => `<div class="marquee${ri ? " marquee--rev" : ""}" tabindex="0" aria-label="Patient reviews, row ${ri + 1}">
+    <div class="marquee__track">${row.map(([r, i]) => reviewCard(r, i)).join("")}<div class="marquee__dup" aria-hidden="true">${row.map(([r, i]) => reviewCard(r, i)).join("")}</div></div>
+  </div>`).join("")}
+</section>`;
+};
+
+const visitBlock = (title, path) => `<section class="wrap block visit" id="visit">
+  <div class="visit__gallery">${C.home.gallery.map((g, i) => `<img src="${img(g, i ? 600 : 1000, i ? 600 : 760)}" alt="${i ? "" : "Inside the clinic"}" width="${i ? 600 : 1000}" height="${i ? 600 : 760}" loading="lazy">`).join("")}</div>
+  <div class="visit__info">
+    <h2${path ? ` data-field="${path}"` : ""}>${esc(title)}</h2>
+    <p class="visit__open">${openNow}</p>
+    <dl class="facts">
+      <div><dt>Address</dt><dd data-field="site.address">${esc(S.address)}</dd></div>
+      <div><dt>Parking</dt><dd data-field="site.parking">${esc(S.parking)}</dd></div>
+      <div><dt>By MRT</dt><dd data-field="site.transit">${esc(S.transit)}</dd></div>
+    </dl>
+    ${hoursTable()}
+    <div class="actions"><a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(S.mapsQuery)}" target="_blank" rel="noopener" data-directions data-source="visit">Get directions</a>${waBtn("Get my estimate", { source: "visit" })}</div>
+  </div>
+</section>`;
+
+const qa = (items, base) => items.map((x, i) => `<details class="qa">
+  <summary>${f(`${base}.${i}.q`, x.q)}</summary>
+  ${f(`${base}.${i}.a`, x.a, "p")}
+</details>`).join("\n");
+
+const faqBlock = (title, items, base, more = true) => `<section class="wrap block faq-block">
+  <div class="faq-block__side">
+    <h2>${esc(title)}</h2>
+    <p class="muted">Still unsure? The estimator answers the price question in a minute, and we reply on WhatsApp within 15 minutes.</p>
+    ${more ? `<a href="faq.html" class="text-link">All questions</a>` : ""}
+  </div>
+  <div class="faq-block__list">${qa(items, base)}</div>
+</section>`;
+
+function home() {
+  const H = C.home;
   const schema = `<script type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org", "@type": "Dentist", name: S.name, telephone: S.phone, email: S.email,
     address: { "@type": "PostalAddress", streetAddress: S.address, addressLocality: "Kuala Lumpur", addressCountry: "MY" },
     aggregateRating: { "@type": "AggregateRating", ratingValue: S.rating, reviewCount: S.reviewCount.replace(/,/g, "") },
     openingHoursSpecification: S.hours.map((h) => ({ "@type": "OpeningHoursSpecification", dayOfWeek: h.dow.map((d) => ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][d]), opens: h.open, closes: h.close })),
   })}</script>`;
-
-  const E = C.estimator;
-  const heroSrc = (w) => `${H.heroPhoto}?auto=format&fit=crop&q=72&w=${w}`;
-  const tick = `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
+  const heroSet = [640, 960, 1280, 1600, 2200].map((w) => `${img(H.heroPhoto, w)} ${w}w`).join(", ");
   const body = `
 <section class="hero">
-  <img class="hero__bg" src="${heroSrc(1600)}" srcset="${[640, 960, 1280, 1600, 2200].map((w) => `${heroSrc(w)} ${w}w`).join(", ")}" sizes="100vw" alt="${esc(H.heroAlt)}" width="1600" height="1067" fetchpriority="high" data-field="home.heroPhoto">
+  <img class="hero__bg" src="${img(H.heroPhoto, 1600)}" srcset="${heroSet}" sizes="100vw" alt="${esc(H.heroAlt)}" width="1600" height="1067" fetchpriority="high" data-field="home.heroPhoto">
   <div class="wrap hero__grid">
     <div class="hero__copy">
       <a href="#reviews" class="proof">${stars()}<span><strong data-field="site.rating">${S.rating}</strong> from <span data-field="site.reviewCount">${S.reviewCount}</span> Google reviews</span></a>
@@ -174,164 +312,111 @@ function home() {
       ${f("home.lead", H.lead, "p", "hero__lead")}
       <div class="actions">
         <a href="#estimate" class="btn btn--cta btn--lg" data-estimate="" data-source="hero">Get my estimate</a>
-        <a href="#prices" class="btn btn--glass btn--lg">See all prices</a>
+        <a href="#treatments" class="btn btn--glass btn--lg">See treatments</a>
       </div>
       <ul class="hero__points">${H.heroPoints.map((p, i) => `<li>${tick}${f(`home.heroPoints.${i}`, p)}</li>`).join("")}</ul>
     </div>
-    <div class="est" id="estimate" data-est tabindex="-1" aria-labelledby="estTitle">
-      <div class="est__media" aria-hidden="true"><img data-est-img src="${E.img}?auto=format&fit=crop&crop=faces,entropy&q=70&w=880&h=300" alt="" width="880" height="300"><span class="est__badge" data-est-badge hidden></span></div>
-      <div class="est__head">
-        <h2 class="est__title" id="estTitle" data-field="estimator.title">${esc(E.title)}</h2>
-        <span class="est__step" data-est-stepnum>Step 1 of 4</span>
-      </div>
-      <div class="est__bar" aria-hidden="true"><span data-est-bar></span></div>
-      <form class="est__body" data-est-form novalidate></form>
-      <div class="est__foot" data-est-foot>
-        <div class="est__price" aria-live="polite">
-          <span class="est__label" data-est-label>Pick a treatment to see the price</span>
-          <span class="est__total"><strong data-est-total></strong><s data-est-was></s></span>
-          <span class="est__save" data-est-save></span>
-        </div>
-        <div class="est__nav">
-          <button type="button" class="btn btn--quiet" data-est-back hidden>Back</button>
-          <button type="button" class="btn btn--ink" data-est-next disabled>Continue</button>
-        </div>
-      </div>
-      <p class="est__hint" data-est-hint hidden></p>
-    </div>
+    ${estCard()}
   </div>
 </section>
-
-<section class="prices wrap" id="prices">
-  <div class="sec-head">
-    ${f("home.priceTitle", H.priceTitle, "h2")}
-    ${f("home.priceNote", H.priceNote, "p", "muted")}
-  </div>
-  <div class="pb">${priceBoard}</div>
-  <p class="prices__ask">Not on the list? ${directWa("Ask us on WhatsApp", "Hi, how much is ", "price-ask", "link-wa")}</p>
+${trustStrip()}
+<section class="wrap block" id="treatments">
+  ${secHead(H.treatTitle, H.treatLead, "home.treat")}
+  <div class="prods">${T.map(treatCard).join("")}</div>
+  ${priceBoard()}
 </section>
-
-<section class="reviews" id="reviews">
-  <div class="wrap reviews__head">
-    <div>
-      ${f("home.reviewsTitle", H.reviewsTitle, "h2")}
-      <p class="score"><span class="score__num" data-field="site.rating">${S.rating}</span>${stars()}<span class="muted">from <span data-field="site.reviewCount">${S.reviewCount}</span> Google reviews. <span data-field="site.smiles">${esc(S.smiles)}</span>.</span></p>
-    </div>
-    <div class="carousel__btns">
-      <button class="icon-btn" data-carousel-prev aria-label="Previous reviews">${ICON.arrowL}</button>
-      <button class="icon-btn" data-carousel-next aria-label="Next reviews">${ICON.arrowR}</button>
-    </div>
-  </div>
-  <div class="carousel" data-carousel tabindex="0" aria-label="Patient reviews">
-    ${C.reviews.map(reviewCard).join("\n")}
+${offersSection()}
+<section class="band band--sky">
+  <div class="wrap block">
+    ${secHead(H.doctorsTitle, H.doctorsLead, "home.doctors")}
+    ${doctorCards()}
   </div>
 </section>
+${visitSteps()}
+${reviewsMarquee()}
+${visitBlock(H.clinicTitle, "home.clinicTitle")}
+${faqBlock(H.faqTitle, C.faq.items.slice(0, 5), "faq.items")}`;
+  const preload = `<link rel="preload" as="image" href="${img(H.heroPhoto, 1600)}" imagesrcset="${heroSet}" imagesizes="100vw">`;
+  return layout({ file: "index.html", title: `${S.name}: dentists in TTDI, open evenings and Sundays`, desc: H.lead, body, schema, over: true, preload });
+}
 
-<section class="doctors wrap">
-  ${f("home.doctorsTitle", H.doctorsTitle, "h2")}
-  <div class="doctors__grid">
-    ${C.doctors.map((d, i) => `<article class="doc">
-      <img src="${d.photo}" alt="${esc(d.name)}" width="600" height="750" loading="lazy">
-      <div>
-        ${f(`doctors.${i}.name`, d.name, "h3")}
-        ${f(`doctors.${i}.creds`, d.creds, "p", "muted small")}
-        ${f(`doctors.${i}.line`, d.line, "p")}
-        <a href="about.html" class="text-link">More about ${esc(d.book)}</a>
-      </div>
-    </article>`).join("\n")}
-  </div>
-</section>
-
-<section class="visit wrap">
-  ${f("home.visitTitle", H.visitTitle, "h2")}
-  <div class="visit__grid">
-    <div>
-      <p data-field="site.address">${esc(S.address)}</p>
-      <p class="muted" data-field="site.parking">${esc(S.parking)}</p>
-      <p class="muted" data-field="site.transit">${esc(S.transit)}</p>
-      <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(S.mapsQuery)}" target="_blank" rel="noopener" data-directions data-source="home">Get directions</a>
+// Inner-page hero: the promise on the left, a big photo with a real review pinned to it on the right.
+const pageHero = (base, p, preset, label) => {
+  const r = p.review != null ? C.reviews[p.review] : null;
+  return `<section class="phero">
+  <div class="wrap phero__grid">
+    <div class="phero__copy">
+      <p class="crumb"><a href="index.html">Home</a> <span aria-hidden="true">/</span> ${esc(label)}</p>
+      ${f(`${base}.hook`, p.hook, "h1")}
+      ${f(`${base}.lead`, p.lead, "p", "lead")}
+      ${p.price ? `<ul class="chips">${p.price.split(" · ").map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+      <div class="actions">${preset ? `<a href="#estimate" class="btn btn--cta btn--lg" data-estimate="${preset}" data-source="${label}-hero">${preset === "pain" ? "Get seen today" : "Get my price"}</a>` : waBtn("Get my estimate", { source: `${label}-hero`, cls: "btn btn--cta btn--lg" })}</div>
     </div>
-    <div>${hoursTable()}</div>
+    <figure class="phero__media">
+      <img src="${img(p.photo, 1100, 900, "&crop=faces,entropy")}" alt="" width="1100" height="900" fetchpriority="high">
+      ${r ? `<figcaption class="phero__quote">${stars()}<span>“${esc(r.text.split(". ").slice(0, 2).join(". ").replace(/\.?$/, "."))}”</span><strong>${esc(r.name)}, ${esc(r.for.toLowerCase())}</strong></figcaption>` : ""}
+    </figure>
   </div>
 </section>`;
-  const preload = `<link rel="preload" as="image" href="${heroSrc(1600)}" imagesrcset="${[640, 960, 1280, 1600, 2200].map((w) => `${heroSrc(w)} ${w}w`).join(", ")}" imagesizes="100vw">`;
-  const scripts = `<script>window.EST=${JSON.stringify(E)};</script>\n<script src="assets/js/estimator.js" defer></script>`;
-  return layout({ file: "index.html", title: `${S.name}: dentists in TTDI, open evenings and Sundays`, desc: H.lead, body, schema, over: true, preload, scripts });
-}
+};
 
 function servicePage(key, file) {
   const p = C.pages[key];
   const base = `pages.${key}`;
-  const r = C.reviews[p.review];
+  const t = T.find((x) => x.id === p.t);
   let middle = "";
   if (p.steps) middle = `<section class="wrap block">
-    ${f(`${base}.stepsTitle`, p.stepsTitle, "h2")}
-    <ol class="steps">${p.steps.map((s, i) => `<li>${f(`${base}.steps.${i}.t`, s.t, "h3")}${f(`${base}.steps.${i}.d`, s.d, "p")}</li>`).join("")}</ol>
+    ${secHead(p.stepsTitle)}
+    <ol class="steps">${p.steps.map((s, i) => `<li><span class="steps__n" aria-hidden="true">${i + 1}</span>${f(`${base}.steps.${i}.t`, s.t, "h3")}${f(`${base}.steps.${i}.d`, s.d, "p")}</li>`).join("")}</ol>
   </section>
-  <section class="wrap block split">
-    ${f(`${base}.kidsTitle`, p.kidsTitle, "h2")}
-    ${f(`${base}.kids`, p.kids, "p", "lead")}
+  <section class="wrap block split-media">
+    <img src="${img(p.kidsImg, 900, 700)}" alt="" width="900" height="700" loading="lazy">
+    <div>${f(`${base}.kidsTitle`, p.kidsTitle, "h2")}${f(`${base}.kids`, p.kids, "p", "lead")}</div>
   </section>`;
   if (p.compare) middle = `<section class="wrap block">
-    ${f(`${base}.compareTitle`, p.compareTitle, "h2")}
-    <div class="table-scroll"><table class="compare">
-      <thead><tr><td></td>${p.compare.cols.map((c) => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead>
-      <tbody>${p.compare.rows.map((row, ri) => `<tr><th scope="row">${esc(row.label)}</th>${row.vals.map((v, vi) => `<td data-field="${base}.compare.rows.${ri}.vals.${vi}">${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody>
-    </table></div>
+    ${secHead(p.compareTitle, "Prices are totals for the whole treatment, not per visit.")}
+    <div class="cmp">${p.compare.cols.map((c, ci) => `<article class="cmp__col${ci === 2 && offerFor("braces") ? " cmp__col--deal" : ""}">
+      ${ci === 2 && offerFor("braces") ? `<span class="prod__offer">${esc(offerFor("braces").label)}: RM${offerFor("braces").save} off</span>` : ""}
+      <h3>${esc(c)}</h3>
+      <dl>${p.compare.rows.map((row, ri) => `<div><dt>${esc(row.label)}</dt><dd data-field="${base}.compare.rows.${ri}.vals.${ci}">${esc(row.vals[ci])}</dd></div>`).join("")}</dl>
+      <a href="#estimate" class="btn btn--ghost btn--sm" data-estimate="braces" data-option="${["metal", "ceramic", "aligners"][ci]}" data-source="compare">Price ${esc(c.toLowerCase())}</a>
+    </article>`).join("")}</div>
   </section>
   <section class="wrap block split">
     ${f(`${base}.payTitle`, p.payTitle, "h2")}
     ${f(`${base}.pay`, p.pay, "p", "lead")}
   </section>`;
-  if (p.now) middle = `<section class="wrap block">
-    ${f(`${base}.nowTitle`, p.nowTitle, "h2")}
+  if (p.now) middle = `<div class="wrap"><p class="today" data-today>Weekday evenings: emergency slots until 9pm.</p></div>
+  <section class="wrap block">
+    ${secHead(p.nowTitle, "What to do in the next hour, before you reach us.")}
     <div class="now">${p.now.map((s, i) => `<div>${f(`${base}.now.${i}.t`, s.t, "h3")}${f(`${base}.now.${i}.d`, s.d, "p")}</div>`).join("")}</div>
   </section>`;
 
-  const extra = key === "emergencies"
-    ? `<a href="tel:${S.phone.replace(/\D/g, "")}" class="btn btn--ghost" data-tel data-source="emergency-head">Phone the clinic</a>`
-    : directWa(key === "braces" ? "Ask about braces" : "Ask a question", `Hello, I'd like to know more about ${p.title.toLowerCase()}.`, `${key}-ask`);
-
-  const body = `${pageHead(base, p, extra)}
-${key === "emergencies" ? `<div class="wrap"><p class="today" data-today>Weekday evenings: emergency slots until 9pm.</p></div>` : ""}
+  const body = `${pageHero(base, p, p.t, p.nav)}
 ${middle}
-<section class="wrap block quote">
-  ${reviewCard(r, p.review)}
-</section>
-<section class="wrap block">
-  <h2>Quick answers</h2>
-  ${qa(p.faq, `${base}.faq`)}
-  <p class="muted">More in the <a href="faq.html" class="text-link">FAQ</a>.</p>
-</section>
-<section class="wrap cta-band">
-  <p>${esc(p.reason === C.pages.emergencies.reason ? "In pain? Send us a photo now." : "Pick a day and time, we'll confirm on WhatsApp.")}</p>
-  ${waBtn("Book on WhatsApp", { reason: p.reason, source: `${key}-foot` })}
-</section>`;
+${estBand(p.t, key === "emergencies" ? "Tell us what's wrong, get a slot today" : `Price your ${t.short.toLowerCase()} in a minute`, t.line, [t.time, key === "emergencies" ? "RM60 same-day visit" : "Price confirmed before anything starts", "We reply on WhatsApp within 15 minutes"])}
+${faqBlock("Quick answers", p.faq, `${base}.faq`)}`;
   return layout({ file, title: `${p.title} | ${S.name}`, desc: p.lead, body });
 }
 
 function about() {
   const A = C.about;
-  const body = `${pageHead("about", { ...A, nav: "About us" })}
-<section class="wrap block">
-  <div class="doctors__grid doctors__grid--full">
-    ${C.doctors.map((d, i) => `<article class="doc doc--full">
-      <img src="${d.photo}" alt="${esc(d.name)}" width="600" height="750" loading="lazy">
-      <div>
-        ${f(`doctors.${i}.name`, d.name, "h2")}
-        ${f(`doctors.${i}.creds`, d.creds, "p", "muted")}
-        ${f(`doctors.${i}.bio`, d.bio, "p")}
-        <p class="small"><strong>Speaks:</strong> ${f(`doctors.${i}.langs`, d.langs)}</p>
-        ${waBtn(`Book with ${d.book}`, { reason: `Appointment with ${d.book}`, source: `about-${i}`, cls: "btn btn--wa btn--sm" })}
-      </div>
-    </article>`).join("\n")}
-  </div>
+  const body = `${pageHero("about", { ...A, review: 7 }, "", "About us")}
+<section class="wrap block story">
+  <h2>How it started</h2>
+  ${f("about.story", A.story, "p", "story__text")}
 </section>
+<section class="band band--sky"><div class="wrap block">
+  ${secHead("Your dentists", "Book with either. Most families see both: Dr. Nurul for check-ups and the kids, Dr. Lim when braces come up.")}
+  ${doctorCards(true)}
+</div></section>
 <section class="wrap block">
-  <h2>How we work</h2>
-  <div class="how">${A.how.map((h, i) => `<div>${f(`about.how.${i}.t`, h.t, "h3")}${f(`about.how.${i}.d`, h.d, "p")}</div>`).join("")}</div>
-</section>`;
-  return layout({ file: "about.html", title: `About us | ${S.name}`, desc: A.lead, body });
+  ${secHead("How we work")}
+  <div class="how">${A.how.map((h, i) => `<div><span class="how__n" aria-hidden="true">${tick}</span>${f(`about.how.${i}.t`, h.t, "h3")}${f(`about.how.${i}.d`, h.d, "p")}</div>`).join("")}</div>
+</section>
+${visitBlock("Come and see us")}
+${estBand("", "See your price before you come in", "Pick a treatment and a time. Every tap shows the price.", ["Prices confirmed before anything starts", "Evening and Sunday slots", "We reply on WhatsApp within 15 minutes"])}`;
+  return layout({ file: "about.html", title: `About us | ${S.name}`, desc: A.lead, body, footCta: false });
 }
 
 function faq() {
@@ -340,50 +425,47 @@ function faq() {
     "@context": "https://schema.org", "@type": "FAQPage",
     mainEntity: F.items.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })),
   })}</script>`;
-  const body = `<section class="page-head wrap page-head--narrow">
-  <div class="page-head__text">
-    <p class="crumb"><a href="index.html">Home</a> / FAQ</p>
-    ${f("faq.title", F.title, "h1")}
-  </div>
+  const body = `<section class="phero phero--plain"><div class="wrap">
+  <p class="crumb"><a href="index.html">Home</a> <span aria-hidden="true">/</span> FAQ</p>
+  ${f("faq.hook", F.hook, "h1")}
+</div></section>
+<section class="wrap block faq-page">
+  <div class="faq-page__list">${qa(F.items, "faq.items")}</div>
+  <aside class="faq-page__side">
+    <p class="h3">Most questions are about price.</p>
+    <p class="muted">The estimator shows yours in a minute, with any offer that's running.</p>
+    ${waBtn("Get my estimate", { source: "faq-side", cls: "btn btn--cta btn--block" })}
+    <p class="small muted">Something else? ${directWa("Ask on WhatsApp", "Hi, I have a question: ", "faq-ask", "link-wa")}</p>
+  </aside>
 </section>
-<section class="wrap block narrow">
-  ${qa(F.items, "faq.items")}
-</section>
-<section class="wrap cta-band">
-  <p>Didn't find your question? We reply on WhatsApp, usually within 15 minutes.</p>
-  ${directWa("Ask on WhatsApp", "Hi, I have a question: ", "faq-ask", "btn btn--wa")}
-</section>`;
-  return layout({ file: "faq.html", title: `FAQ | ${S.name}`, desc: F.title, body, schema });
+${estBand("", "Ready when you are", "Pick a treatment and a time. Every tap shows the price.", ["Prices confirmed before anything starts", "Evening and Sunday slots", "We reply on WhatsApp within 15 minutes"])}`;
+  return layout({ file: "faq.html", title: `FAQ | ${S.name}`, desc: F.hook, body, schema, footCta: false });
 }
 
 function contact() {
   const K = C.contact;
-  const body = `<section class="page-head wrap page-head--narrow">
-  <div class="page-head__text">
-    <p class="crumb"><a href="index.html">Home</a> / Find us</p>
-    ${f("contact.title", K.title, "h1")}
-    ${f("contact.lead", K.lead, "p", "lead")}
+  const body = `<section class="phero phero--plain"><div class="wrap">
+  <p class="crumb"><a href="index.html">Home</a> <span aria-hidden="true">/</span> Find us</p>
+  ${f("contact.hook", K.hook, "h1")}
+  ${f("contact.lead", K.lead, "p", "lead")}
+</div></section>
+<section class="wrap block contact">
+  <iframe class="map" title="Map to the clinic" loading="lazy" src="https://www.google.com/maps?q=${encodeURIComponent(S.mapsQuery)}&output=embed"></iframe>
+  <div class="contact__info">
+    <p class="visit__open">${openNow}</p>
+    <dl class="facts">
+      <div><dt>Address</dt><dd data-field="site.address">${esc(S.address)}</dd></div>
+      <div><dt>Parking</dt><dd data-field="site.parking">${esc(S.parking)}</dd></div>
+      <div><dt>By MRT</dt><dd data-field="site.transit">${esc(S.transit)}</dd></div>
+      <div><dt>Access</dt><dd data-field="site.access">${esc(S.access)}</dd></div>
+      <div><dt>Phone and email</dt><dd><a href="tel:${S.phone.replace(/\D/g, "")}" data-tel data-source="contact">${esc(S.phone)}</a>, <a href="mailto:${S.email}">${esc(S.email)}</a></dd></div>
+    </dl>
+    ${hoursTable()}
+    <div class="actions"><a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(S.mapsQuery)}" target="_blank" rel="noopener" data-directions data-source="contact">Get directions</a></div>
   </div>
 </section>
-<section class="wrap block visit__grid">
-  <div class="stack">
-    <div><h2 class="h3">Address</h2><p data-field="site.address">${esc(S.address)}</p></div>
-    <div><h2 class="h3">Parking</h2><p data-field="site.parking">${esc(S.parking)}</p></div>
-    <div><h2 class="h3">By MRT</h2><p data-field="site.transit">${esc(S.transit)}</p></div>
-    <div><h2 class="h3">Access</h2><p data-field="site.access">${esc(S.access)}</p></div>
-    <div class="actions">
-      <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(S.mapsQuery)}" target="_blank" rel="noopener" data-directions data-source="contact">Get directions</a>
-      ${waBtn("Book on WhatsApp", { source: "contact" })}
-    </div>
-  </div>
-  <div class="stack">
-    <div><h2 class="h3">Opening hours</h2>${hoursTable()}</div>
-    <div><h2 class="h3">Other ways to reach us</h2>
-      <p>Phone <a href="tel:${S.phone.replace(/\D/g, "")}" data-tel data-source="contact">${esc(S.phone)}</a><br>Email <a href="mailto:${S.email}">${esc(S.email)}</a></p></div>
-    <iframe class="map" title="Map" loading="lazy" src="https://www.google.com/maps?q=${encodeURIComponent(S.mapsQuery)}&output=embed"></iframe>
-  </div>
-</section>`;
-  return layout({ file: "contact.html", title: `Find us | ${S.name}`, desc: S.address, body });
+${estBand("", "Book your visit", "Pick a treatment and a time. We confirm on WhatsApp.", ["Prices confirmed before anything starts", "Evening and Sunday slots", "We reply on WhatsApp within 15 minutes"])}`;
+  return layout({ file: "contact.html", title: `Find us | ${S.name}`, desc: S.address, body, footCta: false });
 }
 
 const out = {

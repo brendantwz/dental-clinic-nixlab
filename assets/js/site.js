@@ -49,8 +49,8 @@
   });
   var todayEl = document.querySelector("[data-today]");
   if (todayEl) todayEl.textContent = st.open
-    ? st.text + ". WhatsApp us now and we'll tell you the next free slot."
-    : st.text + ". WhatsApp us now and we'll keep the first slot for you.";
+    ? st.text + ". Tell us what's wrong below and we'll find you a slot today."
+    : st.text + ". Tell us what's wrong below and we'll keep the first slot for you.";
 
   /* ── Carousel ── */
   var car = document.querySelector("[data-carousel]");
@@ -154,6 +154,12 @@
     setInterval(function () { otrack.querySelectorAll("[data-left]").forEach(function (el) { el.textContent = left(offers[+el.getAttribute("data-left")].end); }); }, 30000);
     bar.hidden = false;
   }
+
+  /* Offers section countdowns */
+  document.querySelectorAll("[data-deal-left]").forEach(function (el) {
+    var c = offers.find(function (o) { return o.id === el.getAttribute("data-deal-left"); });
+    if (c) el.textContent = left(c.end); else el.closest(".deal").hidden = true;
+  });
 
   /* ── Header over the hero: transparent at the top, solid once you scroll ── */
   var top = document.querySelector(".top--over");

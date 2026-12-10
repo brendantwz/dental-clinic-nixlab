@@ -37,67 +37,113 @@ posthog.register({site:"demo-dental",demo:true});
   <nav class="menu" id="menu" aria-label="Main" hidden><a href="index.html">Home</a><a href="check-ups.html">Check-ups</a><a href="braces.html" aria-current="page">Braces</a><a href="emergencies.html">Emergencies</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="contact.html">Find us</a></nav>
 </header>
 <main id="main">
-<section class="page-head wrap">
-  <div class="page-head__text">
-    <p class="crumb"><a href="index.html">Home</a> / Braces &amp; aligners</p>
-    <h1 data-field="pages.braces.title">Braces and clear aligners</h1>
-    <p class="lead" data-field="pages.braces.lead">Dr. Lim scans your teeth, shows you what moves and how long it takes, and gives you the full price for each option before you choose. The first consultation is RM40.</p>
-    <ul class="chips"><li>Metal from RM4,800</li><li>Ceramic from RM6,500</li><li>Aligners from RM9,000</li></ul>
-    <div class="actions"><a href="index.html?t=braces#estimate" class="btn btn--cta" data-estimate="braces" data-source="pages.braces-head"><span>Get my estimate</span></a><a href="https://wa.me/60120000000?text=Hello%2C%20I'd%20like%20to%20know%20more%20about%20braces%20and%20clear%20aligners." class="btn btn--ghost" data-wa-direct data-source="braces-ask" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35M12.05 21.8h-.01a9.9 9.9 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.88 9.88 0 0 1 9.88 9.9c0 5.45-4.44 9.88-9.89 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.94L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.17-1.24-6.16-3.48-8.4"/></svg><span>Ask about braces</span></a></div>
+<section class="phero">
+  <div class="wrap phero__grid">
+    <div class="phero__copy">
+      <p class="crumb"><a href="index.html">Home</a> <span aria-hidden="true">/</span> Braces &amp; aligners</p>
+      <h1 data-field="pages.braces.hook">Straighter teeth, with the full price up front</h1>
+      <p class="lead" data-field="pages.braces.lead">Dr. Lim scans your teeth, shows you what moves and how long it takes, and gives you the full price for each option before you choose. The first consultation is RM40.</p>
+      <ul class="chips"><li>Metal from RM4,800</li><li>Ceramic from RM6,500</li><li>Aligners from RM9,000</li></ul>
+      <div class="actions"><a href="#estimate" class="btn btn--cta btn--lg" data-estimate="braces" data-source="Braces & aligners-hero">Get my price</a></div>
+    </div>
+    <figure class="phero__media">
+      <img src="https://images.unsplash.com/photo-1720685193964-4529228a33c1?auto=format&fit=crop&crop=faces,entropy&q=72&w=1100&h=900" alt="" width="1100" height="900" fetchpriority="high">
+      <figcaption class="phero__quote"><span class="stars" aria-label="5 out of 5 stars"><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg></span><span>“Dr. Lim showed me the scan and the price for aligners and for braces side by side, and said braces would do the job for less.”</span><strong>Jason T., clear aligners</strong></figcaption>
+    </figure>
   </div>
-  <img class="page-head__img" src="https://images.unsplash.com/photo-1720685193964-4529228a33c1?auto=format&fit=crop&q=80&w=1000&h=750" alt="" width="1000" height="750" fetchpriority="high">
 </section>
-
 <section class="wrap block">
-    <h2 data-field="pages.braces.compareTitle">Which one suits you</h2>
-    <div class="table-scroll"><table class="compare">
-      <thead><tr><td></td><th scope="col">Metal braces</th><th scope="col">Ceramic braces</th><th scope="col">Clear aligners</th></tr></thead>
-      <tbody><tr><th scope="row">Total cost</th><td data-field="pages.braces.compare.rows.0.vals.0">RM4,800–6,500</td><td data-field="pages.braces.compare.rows.0.vals.1">RM6,500–8,500</td><td data-field="pages.braces.compare.rows.0.vals.2">RM9,000–16,000</td></tr><tr><th scope="row">Typical time</th><td data-field="pages.braces.compare.rows.1.vals.0">18–24 months</td><td data-field="pages.braces.compare.rows.1.vals.1">18–24 months</td><td data-field="pages.braces.compare.rows.1.vals.2">9–18 months</td></tr><tr><th scope="row">Seen by others</th><td data-field="pages.braces.compare.rows.2.vals.0">Yes</td><td data-field="pages.braces.compare.rows.2.vals.1">Barely, tooth-coloured</td><td data-field="pages.braces.compare.rows.2.vals.2">Almost invisible</td></tr><tr><th scope="row">Visits</th><td data-field="pages.braces.compare.rows.3.vals.0">Every 4–6 weeks</td><td data-field="pages.braces.compare.rows.3.vals.1">Every 4–6 weeks</td><td data-field="pages.braces.compare.rows.3.vals.2">Every 8–10 weeks</td></tr><tr><th scope="row">Good for</th><td data-field="pages.braces.compare.rows.4.vals.0">Any case, lowest cost</td><td data-field="pages.braces.compare.rows.4.vals.1">Adults at work</td><td data-field="pages.braces.compare.rows.4.vals.2">Mild to moderate cases, disciplined wearers</td></tr></tbody>
-    </table></div>
+    <div class="sec-head">
+  <h2>Which one suits you</h2>
+  <p class="sec-head__lead">Prices are totals for the whole treatment, not per visit.</p>
+</div>
+    <div class="cmp"><article class="cmp__col">
+      
+      <h3>Metal braces</h3>
+      <dl><div><dt>Total cost</dt><dd data-field="pages.braces.compare.rows.0.vals.0">RM4,800–6,500</dd></div><div><dt>Typical time</dt><dd data-field="pages.braces.compare.rows.1.vals.0">18–24 months</dd></div><div><dt>Seen by others</dt><dd data-field="pages.braces.compare.rows.2.vals.0">Yes</dd></div><div><dt>Visits</dt><dd data-field="pages.braces.compare.rows.3.vals.0">Every 4–6 weeks</dd></div><div><dt>Good for</dt><dd data-field="pages.braces.compare.rows.4.vals.0">Any case, lowest cost</dd></div></dl>
+      <a href="#estimate" class="btn btn--ghost btn--sm" data-estimate="braces" data-option="metal" data-source="compare">Price metal braces</a>
+    </article><article class="cmp__col">
+      
+      <h3>Ceramic braces</h3>
+      <dl><div><dt>Total cost</dt><dd data-field="pages.braces.compare.rows.0.vals.1">RM6,500–8,500</dd></div><div><dt>Typical time</dt><dd data-field="pages.braces.compare.rows.1.vals.1">18–24 months</dd></div><div><dt>Seen by others</dt><dd data-field="pages.braces.compare.rows.2.vals.1">Barely, tooth-coloured</dd></div><div><dt>Visits</dt><dd data-field="pages.braces.compare.rows.3.vals.1">Every 4–6 weeks</dd></div><div><dt>Good for</dt><dd data-field="pages.braces.compare.rows.4.vals.1">Adults at work</dd></div></dl>
+      <a href="#estimate" class="btn btn--ghost btn--sm" data-estimate="braces" data-option="ceramic" data-source="compare">Price ceramic braces</a>
+    </article><article class="cmp__col cmp__col--deal">
+      <span class="prod__offer">Free bite scan: RM500 off</span>
+      <h3>Clear aligners</h3>
+      <dl><div><dt>Total cost</dt><dd data-field="pages.braces.compare.rows.0.vals.2">RM9,000–16,000</dd></div><div><dt>Typical time</dt><dd data-field="pages.braces.compare.rows.1.vals.2">9–18 months</dd></div><div><dt>Seen by others</dt><dd data-field="pages.braces.compare.rows.2.vals.2">Almost invisible</dd></div><div><dt>Visits</dt><dd data-field="pages.braces.compare.rows.3.vals.2">Every 8–10 weeks</dd></div><div><dt>Good for</dt><dd data-field="pages.braces.compare.rows.4.vals.2">Mild to moderate cases, disciplined wearers</dd></div></dl>
+      <a href="#estimate" class="btn btn--ghost btn--sm" data-estimate="braces" data-option="aligners" data-source="compare">Price clear aligners</a>
+    </article></div>
   </section>
   <section class="wrap block split">
     <h2 data-field="pages.braces.payTitle">Paying for it</h2>
     <p class="lead" data-field="pages.braces.pay">Pay a deposit when you start, then monthly over the treatment, interest-free. Example: metal braces at RM4,800 is RM1,200 to start, then RM200 a month for 18 months.</p>
   </section>
-<section class="wrap block quote">
-  <figure class="review" data-field-group="reviews.1">
-  <span class="stars" aria-label="5 out of 5 stars"><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg></span>
-  <blockquote><p data-field="reviews.1.text">Dr. Lim showed me the scan and the price for aligners and for braces side by side, and said braces would do the job for less. 11 months in and my gap is closed.</p></blockquote>
-  <figcaption><strong><span data-field="reviews.1.name">Jason T.</span></strong> <span class="muted"><span data-field="reviews.1.for">Clear aligners</span>, Google review, <span data-field="reviews.1.when">1 month ago</span></span></figcaption>
-</figure>
+<section class="band band--ink est-band" aria-label="Get your estimate">
+  <div class="wrap est-band__grid">
+    <div class="est-band__copy">
+      <h2>Price your braces in a minute</h2>
+      <p class="band__lead">See your scan and the full price of every option before you choose.</p>
+      <ul class="ticks"><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>9 to 24 months</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Price confirmed before anything starts</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>We reply on WhatsApp within 15 minutes</span></li></ul>
+    </div>
+    <div class="est" id="estimate" data-est data-preset="braces" tabindex="-1" aria-labelledby="estTitle">
+  <div class="est__media" aria-hidden="true"><img data-est-img src="https://images.unsplash.com/photo-1489278353717-f64c6ee8a4d2?auto=format&fit=crop&crop=faces,entropy&q=72&w=1280&h=260" alt="" width="1280" height="260"><span class="est__badge" data-est-badge hidden></span></div>
+  <div class="est__head">
+    <h2 class="est__title" id="estTitle" data-field="estimator.title">Your smile estimate</h2>
+    <span class="est__step" data-est-stepnum>Step 1 of 4</span>
+  </div>
+  <div class="est__bar" aria-hidden="true"><span data-est-bar></span></div>
+  <form class="est__body" data-est-form novalidate></form>
+  <div class="est__foot" data-est-foot>
+    <div class="est__price" aria-live="polite">
+      <span class="est__label" data-est-label>Pick a treatment to see the price</span>
+      <span class="est__total"><strong data-est-total></strong><s data-est-was></s></span>
+      <span class="est__save" data-est-save></span>
+    </div>
+    <div class="est__nav">
+      <button type="button" class="btn btn--quiet" data-est-back hidden>Back</button>
+      <button type="button" class="btn btn--ink" data-est-next disabled>Continue</button>
+    </div>
+    <p class="est__hint" data-est-hint hidden></p>
+  </div>
+</div>
+  </div>
 </section>
-<section class="wrap block">
-  <h2>Quick answers</h2>
-  <details class="qa">
+<section class="wrap block faq-block">
+  <div class="faq-block__side">
+    <h2>Quick answers</h2>
+    <p class="muted">Still unsure? The estimator answers the price question in a minute, and we reply on WhatsApp within 15 minutes.</p>
+    <a href="faq.html" class="text-link">All questions</a>
+  </div>
+  <div class="faq-block__list"><details class="qa">
   <summary><span data-field="pages.braces.faq.0.q">Am I too old for braces?</span></summary>
   <p data-field="pages.braces.faq.0.a">No. About a third of our braces patients are over 30. Healthy gums matter more than age.</p>
 </details>
 <details class="qa">
   <summary><span data-field="pages.braces.faq.1.q">Do braces hurt?</span></summary>
   <p data-field="pages.braces.faq.1.a">Your teeth ache for 2 to 3 days after each tightening. Paracetamol and soft food help.</p>
-</details>
-  <p class="muted">More in the <a href="faq.html" class="text-link">FAQ</a>.</p>
-</section>
-<section class="wrap cta-band">
-  <p>Pick a day and time, we'll confirm on WhatsApp.</p>
-  <a href="index.html?t=braces#estimate" class="btn btn--cta" data-estimate="braces" data-source="braces-foot"><span>Get my estimate</span></a>
+</details></div>
 </section>
 </main>
 <footer class="foot">
+  <div class="wrap foot__cta">
+    <p class="foot__big">Know your price before you walk in</p>
+    <a href="index.html#estimate" class="btn btn--cta btn--lg" data-estimate="" data-source="footer"><span>Get my estimate</span></a>
+  </div>
   <div class="wrap foot__grid">
     <div>
-      <p class="brand">Lim &amp; Ismail Family Dental</p>
+      <p class="brand"><span class="brand__mark" aria-hidden="true"></span>Lim &amp; Ismail Family Dental</p>
       <p class="muted" data-field="site.address">22-1, Jalan Datuk Sulaiman 7, Taman Tun Dr Ismail, 60000 Kuala Lumpur</p>
       <p><a href="tel:0377001234" data-tel data-source="footer">03-7700 1234</a><br><a href="mailto:hello@limismaildental.my">hello@limismaildental.my</a></p>
     </div>
     <div><p class="foot__label">Opening hours</p><p class="foot__hours"><span>Monday to Friday</span> <span>9am to 9pm</span></p><p class="foot__hours"><span>Saturday</span> <span>9am to 6pm</span></p><p class="foot__hours"><span>Sunday</span> <span>10am to 4pm</span></p></div>
-    <nav class="foot__nav" aria-label="Footer"><a href="index.html">Home</a><a href="check-ups.html">Check-ups</a><a href="braces.html">Braces</a><a href="emergencies.html">Emergencies</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="contact.html">Find us</a></nav>
+    <nav class="foot__nav" aria-label="Footer"><p class="foot__label">Pages</p><a href="index.html">Home</a><a href="check-ups.html">Check-ups</a><a href="braces.html">Braces</a><a href="emergencies.html">Emergencies</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="contact.html">Find us</a></nav>
   </div>
   <p class="wrap demo-note" data-field="site.demoNote">Demo site by Nixlab. Lim &amp; Ismail Family Dental is not a real clinic.</p>
 </footer>
 <a href="index.html#estimate" class="fab" data-estimate="" data-source="floating"><span>Get my estimate</span></a>
 <script>window.SITE={"wa":"60120000000","demo":true,"hours":[{"days":"Monday to Friday","open":"09:00","close":"21:00","dow":[1,2,3,4,5]},{"days":"Saturday","open":"09:00","close":"18:00","dow":[6]},{"days":"Sunday","open":"10:00","close":"16:00","dow":[0]}],"name":"Lim & Ismail Family Dental","campaigns":[{"id":"1212","label":"12.12","title":"Scaling RM60 instead of RM90","detail":"For every adult on a check-up and clean.","treatment":"checkup","save":30,"per":"adults","ends":"2026-12-14T23:59:00+08:00","demoDays":3},{"id":"yearend","label":"Year-end glow","title":"In-clinic whitening RM690 instead of RM850","detail":"One hour, about two shades lighter. Until 31 December.","treatment":"whitening","option":"clinic","save":160,"ends":"2026-12-31T23:59:00+08:00","demoDays":12},{"id":"scan","label":"Free bite scan","title":"RM500 off clear aligners, bite scan free","detail":"For new aligner patients who start before the end of January.","treatment":"braces","option":"aligners","save":500,"ends":"2027-01-31T23:59:00+08:00","demoDays":30}]};</script>
 <script src="assets/js/site.js" defer></script>
-
+<script>window.EST={"title":"Your smile estimate","note":"Prices are a guide. Your dentist confirms the final price before anything starts.","steps":["What would you like to sort out?","A few details","When suits you?","Where should we send your estimate?"],"submit":"I'm ready for a big smile","treatments":[{"id":"checkup","name":"Check-up and clean","short":"Check-up","img":"https://images.unsplash.com/photo-1777331903190-341a3dd0441b","time":"About 40 minutes","counts":[{"id":"adults","label":"Adults","min":130,"max":165,"start":1,"note":"Check-up RM40 + scaling RM90. X-rays RM35 only if needed."},{"id":"kids","label":"Kids under 12","min":30,"max":30,"start":0,"note":"Check-up RM30"}],"line":"Catch small problems while they're still small and cheap. Kids from age 2.","page":"check-ups.html"},{"id":"whitening","name":"Whiter teeth","short":"Whitening","img":"https://images.unsplash.com/photo-1489278353717-f64c6ee8a4d2","time":"1 hour in the clinic","options":[{"id":"clinic","label":"In-clinic whitening","sub":"1 hour, about 2 shades","min":850,"max":850},{"id":"home","label":"Take-home trays","sub":"2 weeks, at your own pace","min":450,"max":550},{"id":"both","label":"Both, for a big day","sub":"Clinic first, trays to keep it up","min":1100,"max":1200}],"line":"About two shades lighter in one hour. We check your teeth first.","page":""},{"id":"braces","name":"Straighter teeth","short":"Braces","img":"https://images.unsplash.com/photo-1720685193964-4529228a33c1","time":"9 to 24 months","monthly":{"deposit":1200,"months":18},"options":[{"id":"metal","label":"Metal braces","sub":"Any case, lowest cost","min":4800,"max":6500},{"id":"ceramic","label":"Ceramic braces","sub":"Tooth-coloured, barely seen","min":6500,"max":8500},{"id":"aligners","label":"Clear aligners","sub":"Almost invisible, removable","min":9000,"max":16000},{"id":"unsure","label":"Not sure yet","sub":"Dr. Lim scans and compares","min":4800,"max":16000}],"line":"See your scan and the full price of every option before you choose.","page":"braces.html"},{"id":"gap","name":"Fill a gap","short":"Missing tooth","img":"https://images.unsplash.com/photo-1593022356769-11f762e25ed9","time":"2 to 4 visits","qty":{"label":"How many teeth?","min":1,"max":6,"start":1},"options":[{"id":"implant","label":"Implant","sub":"Fixed, feels like your own","min":5500,"max":7500,"perTooth":true},{"id":"bridge","label":"Bridge","sub":"Fixed, uses the teeth beside","min":2400,"max":3600,"perTooth":true},{"id":"denture","label":"Denture","sub":"Removable, lowest cost","min":1800,"max":3500}],"line":"Implant, bridge or denture. We show you all three, with prices.","page":""},{"id":"pain","name":"Pain or a broken tooth","short":"Toothache","img":"https://images.unsplash.com/photo-1777445374290-eedda5be8e5b","time":"Seen today, most cases","urgent":true,"options":[{"id":"ache","label":"Toothache","sub":"Sharp or throbbing","min":160,"max":1260},{"id":"broken","label":"Broken or chipped","sub":"Tooth or filling","min":160,"max":710},{"id":"swelling","label":"Swollen gum or face","sub":"Get seen today","min":60,"max":410},{"id":"wisdom","label":"Wisdom tooth","sub":"Pain at the back","min":180,"max":860}],"visitNote":"Includes the RM60 same-day visit. Your dentist tells you the exact fix and price before starting.","line":"WhatsApp a photo of it. Most people are seen the same day.","page":"emergencies.html"}],"img":"https://images.unsplash.com/photo-1489278353717-f64c6ee8a4d2"};</script>
+<script src="assets/js/estimator.js" defer></script>
 </body>
 </html>
