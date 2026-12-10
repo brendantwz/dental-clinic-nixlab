@@ -558,6 +558,8 @@
     "title": "Book your visit",
     "note": "Prices are a guide. Your dentist confirms the final price before anything starts.",
     "steps": [
+      "Have you been here before?",
+      "Do you know what you need?",
       "What would you like to sort out?",
       "A few details",
       "When suits you?",
@@ -749,7 +751,19 @@
         "page": "emergencies.html"
       }
     ],
-    "img": "https://images.unsplash.com/photo-1489278353717-f64c6ee8a4d2"
+    "img": "https://images.unsplash.com/photo-1489278353717-f64c6ee8a4d2",
+    "consult": {
+      "title": "Start with a consultation",
+      "price": 40,
+      "img": "https://images.unsplash.com/photo-1606811841689-23dfddce3e95",
+      "lead": "Not sure what you need? Most people start here.",
+      "points": [
+        "Tell your dentist what's bothering you, or that you just want a check",
+        "A full check of your teeth and gums, with photos of anything worth a look",
+        "Your options and their prices in writing. Nothing else happens unless you say yes"
+      ],
+      "note": "Consultation and check-up RM40. X-rays RM35, only if needed."
+    }
   },
   "trust": [
     {

@@ -56,7 +56,7 @@ const hoursTable = () => `<table class="hours">
 function fmtT(t) { const [h, m] = t.split(":").map(Number); const ap = h >= 12 ? "pm" : "am"; const hh = h % 12 || 12; return m ? `${hh}.${String(m).padStart(2, "0")}${ap}` : `${hh}${ap}`; }
 
 function layout({ file, title, desc, body, schema = "", over = false, preload = "", footCta = true }) {
-  const nav = NAV.map(([href, label]) => `<a href="${href}"${href === file ? ' aria-current="page"' : ""}>${esc(label)}</a>`).join("");
+  const nav = NAV.filter(([href]) => href !== "index.html").map(([href, label]) => `<a href="${href}"${href === file ? ' aria-current="page"' : ""}>${esc(label)}</a>`).join("");
   const ph = PH_KEY ? `<script>
 !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset identify alias people.set people.set_once set_config".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
 posthog.init(${JSON.stringify(PH_KEY)},{api_host:${JSON.stringify(PH_HOST)},persistence:"memory",autocapture:false,capture_pageview:true,disable_session_recording:true});
@@ -90,9 +90,11 @@ ${ph}
   <div class="wrap top__row">
     <a href="index.html" class="brand"><span class="brand__mark" aria-hidden="true"></span><span class="brand__full" data-field="site.name">${esc(S.name)}</span><span class="brand__short" data-field="site.short">${esc(S.short)}</span></a>
     <nav class="top__nav" aria-label="Main">${nav}</nav>
+    <div class="top__end">
     ${openNow}
     ${waBtn("Book", { source: "header", cls: "btn btn--cta btn--sm top__book" })}
     <button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span></button>
+    </div>
   </div>
   <nav class="menu" id="menu" aria-label="Main" hidden>${nav}</nav>
 </header>

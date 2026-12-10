@@ -676,3 +676,28 @@ a.pb__name { text-decoration: underline; text-decoration-color: var(--line); tex
   .poster__foot { flex-direction: column; align-items: stretch; gap: 10px; font-size: 0.875rem; }
   .poster__go { text-align: center; }
 }
+
+/* v3.3: centred nav (logo = home), branching booking route */
+.top__end { display: flex; align-items: center; gap: 16px; margin-left: auto; }
+@media (min-width: 1080px) {
+  .top__row { display: grid; grid-template-columns: 1fr auto 1fr; }
+  .top__nav { margin: 0; justify-self: center; }
+  .top__end { justify-self: end; margin: 0; }
+}
+.picks { display: grid; gap: 10px; }
+.pick { position: relative; }
+.pick input { position: absolute; opacity: 0; pointer-events: none; }
+.pick span { display: grid; gap: 3px; padding: 18px 20px 18px 52px; border: 1px solid var(--line); border-radius: var(--r-md); cursor: pointer; color: var(--ink-2); font-size: 0.9375rem; position: relative; transition: border-color 160ms, background-color 160ms; }
+.pick span::before { content: ""; position: absolute; left: 18px; top: 20px; width: 18px; height: 18px; border-radius: 50%; border: 2px solid #A9B9C2; transition: border 160ms; }
+.pick b { color: var(--ink); font-size: 1.0625rem; }
+.pick input:checked + span { border-color: var(--sea); background: var(--sky); }
+.pick input:checked + span::before { border: 6px solid var(--sea); }
+.pick input:focus-visible + span { outline: 2px solid var(--sea); outline-offset: 2px; }
+@media (hover: hover) { .pick span:hover { border-color: #A9C1CD; } }
+.consult__lead { color: var(--ink-2); margin: -4px 0 14px; }
+.consult { margin: 0; padding: 0; list-style: none; counter-reset: c; display: grid; gap: 12px; }
+.consult li { counter-increment: c; display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: start; font-size: 0.9375rem; }
+.consult li::before { content: counter(c); width: 26px; height: 26px; border-radius: 50%; background: var(--sky); color: var(--sea); font-weight: 700; font-size: 0.8125rem; display: grid; place-items: center; }
+.consult__price { margin-top: 16px; padding: 12px 14px; background: var(--leaf-bg); border-radius: var(--r-sm); font-size: 0.875rem; color: var(--ink-2); }
+.consult__price b { color: var(--leaf); font-size: 1rem; margin-right: 4px; }
+@media (max-width: 1023px) { .hero { overflow-x: clip; } }

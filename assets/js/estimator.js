@@ -18,7 +18,10 @@
   var rm = function (n) { return "RM" + Math.round(n).toLocaleString("en-MY"); };
   var ASK = { checkup: "Who's coming?", whitening: "Which suits you?", braces: "Which are you thinking of?", gap: "What would you like?", pain: "What's happening?" };
 
-  var S = { step: 0, t: null, o: null, counts: {}, qty: 1, first: "new", day: null, time: null, name: "", phone: "", started: false, done: false };
+  var S = { pos: 0, know: null, t: null, o: null, counts: {}, qty: 1, first: null, day: null, time: null, name: "", phone: "", started: false, done: false };
+  /* The route branches: know what you need > treatment and details; not sure > a consultation. */
+  var path = function () { if (S.direct) return ["what", "details", "when", "contact"]; return ["visit", "know"].concat(S.know === "no" ? ["consult", "when", "contact"] : ["what", "details", "when", "contact"]); };
+  var scr = function () { return path()[S.pos]; };
   var T = function () { return E.treatments.find(function (x) { return x.id === S.t; }); };
   var opt = function () { var t = T(); return t && t.options ? t.options.find(function (x) { return x.id === S.o; }) : null; };
   var offerFor = function (tid) { return OFFERS.find(function (c) { return c.treatment === tid; }); };
@@ -31,6 +34,7 @@
 
   /* Price for the current answers. Returns null until there is enough to price. */
   function calc() {
+    if (S.know === "no") return { min: E.consult.price, max: E.consult.price, save: 0, offer: null, nudge: null, from: false, consult: true };
     var t = T(); if (!t) return null;
     var r = { min: 0, max: 0, save: 0, offer: null, nudge: null, from: false };
     var c = offerFor(t.id);
@@ -66,11 +70,12 @@
     var r = calc(), t = T();
     if (!r) { labelEl.textContent = "Pick a treatment to see the price"; totalEl.textContent = ""; wasEl.textContent = ""; saveEl.innerHTML = ""; root.classList.remove("has-price"); return; }
     root.classList.add("has-price");
-    labelEl.textContent = r.from ? t.name : "Your estimate";
+    labelEl.textContent = r.consult ? "Consultation" : r.from ? t.name : "Your estimate";
     renderTotal(r.min - r.save, r.max - r.save, r.from);
     wasEl.textContent = r.save ? (r.min === r.max ? rm(r.max) : rm(r.min) + "–" + r.max.toLocaleString("en-MY")) : "";
     var bits = [];
     if (r.offer) bits.push('<span class="est__deal">' + esc(r.offer.label) + " price: you save " + rm(r.save) + "</span>");
+    if (r.consult) { saveEl.innerHTML = esc(E.consult.note); hint.hidden = true; return; }
     if (t.monthly && !r.from) {
       var m = Math.max(0, Math.round((r.min - r.save - t.monthly.deposit) / t.monthly.months / 10) * 10);
       bits.push(rm(t.monthly.deposit) + " to start, then from " + rm(m) + " a month");
@@ -78,13 +83,13 @@
     if (t.visitNote && !r.from) bits.push(esc(t.visitNote));
     saveEl.innerHTML = bits.join("<br>");
     /* Recommend the running offer when the visitor is one tap away from it. */
-    if (r.nudge && S.step === 1) {
+    if (r.nudge && scr() === "details") {
       var target = r.nudge.option && t.options ? t.options.find(function (x) { return x.id === r.nudge.option; }) : null;
       hint.innerHTML = '<span class="est__deal">' + esc(r.nudge.label) + "</span> " + esc(r.nudge.title) + ". " +
         (target ? '<button type="button" data-nudge="' + target.id + '">Choose ' + esc(target.label.toLowerCase()) + "</button>" : "") +
         ' <span class="est__left">' + window.offerLeft(r.nudge.end) + "</span>";
       hint.hidden = false;
-    } else if (S.step >= 1 && !r.offer && !r.nudge && OFFERS.length && S.step < 4) {
+    } else if ((scr() === "details" || scr() === "when") && !r.offer && !r.nudge && OFFERS.length) {
       var other = OFFERS[0];
       hint.innerHTML = 'Also on now: <span class="est__deal">' + esc(other.label) + "</span> " + esc(other.title) + ".";
       hint.hidden = false;
@@ -92,7 +97,7 @@
   }
 
   function setMedia() {
-    var t = T(), src = (t ? t.img : E.img) + "?auto=format&fit=crop&crop=faces,entropy&q=72&w=1280&h=260";
+    var t = S.know === "no" ? null : T(), src = (S.know === "no" ? E.consult.img : t ? t.img : E.img) + "?auto=format&fit=crop&crop=faces,entropy&q=72&w=1280&h=260";
     if (img.getAttribute("src") !== src) {
       img.classList.add("is-swapping");
       var pre = new Image(); pre.onload = pre.onerror = function () { img.src = src; img.classList.remove("is-swapping"); }; pre.src = src;
@@ -100,6 +105,7 @@
     var c = t && offerFor(t.id);
     if (c) { badge.textContent = c.label + ": " + c.title; badge.hidden = false; }
     else if (t) { badge.textContent = t.time; badge.hidden = false; }
+    else if (S.know === "no") { badge.textContent = "About 30 minutes, RM" + E.consult.price; badge.hidden = false; }
     else badge.hidden = true;
   }
 
@@ -136,10 +142,23 @@
   }
 
   function render(dir) {
-    var t = T(), html = "";
+    var t = T(), html = "", sc = scr();
     if (S.done) return renderDone();
-    if (S.step === 0) {
-      html = '<fieldset><legend class="est__q">' + esc(E.steps[0]) + '</legend><div class="tiles">' +
+    var choice = function (name, val, label, sub) { return '<label class="pick"><input type="radio" name="' + name + '" value="' + val + '"' + (S[name] === val ? " checked" : "") + '><span><b>' + esc(label) + "</b>" + esc(sub) + "</span></label>"; };
+    if (sc === "visit") {
+      html = '<fieldset><legend class="est__q">' + esc(E.steps[0]) + '</legend><div class="picks">' +
+        choice("first", "new", "This is my first visit", "Welcome. We'll take a little extra time to get to know you.") +
+        choice("first", "back", "I've been before", "Good to see you again. We'll pull up your records.") + "</div></fieldset>";
+    } else if (sc === "know") {
+      html = '<fieldset><legend class="est__q">' + esc(E.steps[1]) + '</legend><div class="picks">' +
+        choice("know", "yes", "Yes, I know what I need", "Pick a treatment and see its price as you go.") +
+        choice("know", "no", "Not sure yet", "Start with a consultation. We'll check and explain your options.") + "</div></fieldset>";
+    } else if (sc === "consult") {
+      var K = E.consult;
+      html = '<fieldset><legend class="est__q">' + esc(K.title) + '</legend><p class="consult__lead">' + esc(K.lead) + '</p><ol class="consult">' +
+        K.points.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + '</ol><p class="consult__price"><b>RM' + K.price + "</b> " + esc(K.note.replace(/^Consultation and check-up RM\d+\.\s*/, "")) + "</p></fieldset>";
+    } else if (sc === "what") {
+      html = '<fieldset><legend class="est__q">' + esc(E.steps[2]) + '</legend><div class="tiles">' +
         E.treatments.map(function (x) {
           var c = offerFor(x.id);
           return '<label class="tile' + (x.urgent ? " tile--urgent" : "") + '"><input type="radio" name="t" value="' + x.id + '"' + (S.t === x.id ? " checked" : "") + ">" +
@@ -148,8 +167,8 @@
             '<span class="tile__from">' + (x.urgent ? "Seen today" : "from " + rm(fromPrice(x))) + "</span>" +
             (c ? '<span class="tile__offer">' + esc(c.label) + "</span>" : "") + "</label>";
         }).join("") + "</div></fieldset>";
-    } else if (S.step === 1) {
-      html = '<fieldset><legend class="est__q">' + esc(t.ask || ASK[t.id] || E.steps[1]) + "</legend>";
+    } else if (sc === "details") {
+      html = '<fieldset><legend class="est__q">' + esc(t.ask || ASK[t.id] || E.steps[3]) + "</legend>";
       if (t.counts) html += '<div class="stps">' + t.counts.map(function (k) { return stepper(k.id, k.label, k.note, S.counts[k.id], 0, 6); }).join("") + "</div>";
       if (t.options) {
         var c = offerFor(t.id);
@@ -163,15 +182,13 @@
         if (t.qty && o && o.perTooth) html += '<div class="stps stps--qty">' + stepper("qty", t.qty.label, "", S.qty, t.qty.min, t.qty.max) + "</div>";
       }
       html += "</fieldset>";
-    } else if (S.step === 2) {
+    } else if (sc === "when") {
       var ds = days();
       if (!S.day && t && t.urgent && ds[0] && ds[0].label === "Today") S.day = ds[0].key;
       var cur = ds.find(function (d) { return d.key === S.day; });
       if (S.time && cur && cur.slots.indexOf(S.time) < 0) S.time = null;
-      html = '<fieldset><legend class="est__q">' + esc(E.steps[2]) + "</legend>" +
-        '<div class="seg2" role="radiogroup" aria-label="Have you been here before?">' +
-        '<label><input type="radio" name="first" value="new"' + (S.first === "new" ? " checked" : "") + "><span>First visit</span></label>" +
-        '<label><input type="radio" name="first" value="back"' + (S.first === "back" ? " checked" : "") + "><span>I've been before</span></label></div>" +
+      if (S.know === "no") t = null;
+      html = '<fieldset><legend class="est__q">' + esc(E.steps[4]) + "</legend>" +
         '<div class="days" role="radiogroup" aria-label="Day">' + ds.map(function (d) {
           return '<label class="day"><input type="radio" name="day" value="' + d.key + '"' + (S.day === d.key ? " checked" : "") + '><span><b>' + d.label + "</b>" + d.date + "</span></label>";
         }).join("") + "</div>" +
@@ -181,8 +198,11 @@
         }).join("") + "</div>" +
         (!cur ? '<p class="est__tip">Pick a day to see the times we have.</p>' : t && t.urgent ? '<p class="est__tip">We keep weekday evening slots free for emergencies.</p>' : '<p class="est__tip">Weekday evenings book up first.</p>') +
         "</fieldset>";
-    } else if (S.step === 3) {
-      html = '<fieldset><legend class="est__q">' + esc(E.steps[3]) + "</legend>" +
+    } else if (sc === "contact") {
+      html = '<fieldset><legend class="est__q">' + esc(E.steps[5]) + "</legend>" +
+        (S.first ? "" : '<div class="seg2" role="radiogroup" aria-label="Have you been here before?">' +
+        '<label><input type="radio" name="first" value="new"' + (S.first === "new" ? " checked" : "") + "><span>First visit</span></label>" +
+        '<label><input type="radio" name="first" value="back"><span>I\'ve been before</span></label></div>') +
         '<label class="fld"><span>Your name</span><input name="name" autocomplete="name" value="' + esc(S.name) + '" required></label>' +
         '<label class="fld"><span>WhatsApp number</span><span class="fld__tel"><span aria-hidden="true">+60</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="12 345 6789" value="' + esc(S.phone) + '" required></span></label>' +
         '<p class="est__err" data-est-err aria-live="polite"></p>' +
@@ -191,12 +211,12 @@
         "</fieldset>";
     }
     swap(html, dir);
-    var pct = [16, 45, 72, 92][S.step];
-    bar.style.transform = "scaleX(" + pct / 100 + ")";
-    stepNum.textContent = "Step " + (S.step + 1) + " of 4";
-    backBtn.hidden = S.step === 0;
-    nextBtn.hidden = S.step === 3;
-    root.classList.toggle("is-last", S.step === 3);
+    var n = path().length;
+    bar.style.transform = "scaleX(" + Math.max(0.1, (S.pos + 0.6) / n) + ")";
+    stepNum.textContent = "Step " + (S.pos + 1) + " of " + n;
+    backBtn.hidden = S.pos === 0;
+    nextBtn.hidden = sc === "contact";
+    root.classList.toggle("is-last", sc === "contact");
     validate(); setMedia(); updatePrice();
   }
 
@@ -207,19 +227,21 @@
   }
 
   function valid() {
-    var t = T();
-    if (S.step === 0) return !!t;
-    if (S.step === 1) return t.counts ? Object.keys(S.counts).some(function (k) { return S.counts[k] > 0; }) : !!opt();
-    if (S.step === 2) return !!(S.day && S.time);
+    var t = T(), sc = scr();
+    if (sc === "visit") return !!S.first;
+    if (sc === "know") return !!S.know;
+    if (sc === "what") return !!t;
+    if (sc === "details") return t.counts ? Object.keys(S.counts).some(function (k) { return S.counts[k] > 0; }) : !!opt();
+    if (sc === "when") return !!(S.day && S.time);
     return true;
   }
   function validate() { nextBtn.disabled = !valid(); }
 
   function go(n) {
-    var dir = n > S.step ? 1 : -1;
-    S.step = Math.max(0, Math.min(3, n));
+    var dir = n > S.pos ? 1 : -1;
+    S.pos = Math.max(0, Math.min(path().length - 1, n));
     render(dir);
-    track("estimate_step", { step: S.step + 1, treatment: S.t });
+    track("estimate_step", { step: S.pos + 1, screen: scr(), treatment: S.t, route: S.know });
   }
 
   /* ── Input ── */
@@ -232,7 +254,8 @@
       setMedia(); updatePrice(); validate();
     }
     if (el.name === "o") { S.o = el.value; render(0); }
-    if (el.name === "first") S.first = el.value;
+    if (el.name === "first") { S.first = el.value; validate(); if (!S.started) { S.started = true; track("estimate_start", { source: "first-step" }); } }
+    if (el.name === "know") { S.know = el.value; setMedia(); updatePrice(); validate(); }
     if (el.name === "day") { S.day = el.value; render(0); }
     if (el.name === "time") { S.time = el.value; validate(); }
   });
@@ -251,23 +274,24 @@
     S.o = b.getAttribute("data-nudge"); render(0);
     track("estimate_offer_taken", { treatment: S.t, option: S.o });
   });
-  nextBtn.addEventListener("click", function () { if (valid()) go(S.step + 1); });
-  backBtn.addEventListener("click", function () { go(S.step - 1); });
+  nextBtn.addEventListener("click", function () { if (valid()) go(S.pos + 1); });
+  backBtn.addEventListener("click", function () { go(S.pos - 1); });
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var err = form.querySelector("[data-est-err]"), digits = S.phone.replace(/\D/g, "").replace(/^60/, "").replace(/^0/, "");
     if (!S.name.trim()) { err.textContent = "Add your name so we know who to reply to."; form.name.focus(); return; }
     if (digits.length < 8 || digits.length > 11) { err.textContent = "Check your number. It should look like 12 345 6789."; form.phone.focus(); return; }
+    if (!S.first) S.first = "new";
     S.phone = digits; S.done = true;
     var r = calc();
-    track("estimate_sent", { treatment: S.t, option: S.o, min: r.min - r.save, max: r.max - r.save, offer: r.offer ? r.offer.id : null, first_visit: S.first === "new" });
+    track("estimate_sent", { route: S.know, treatment: S.know === "no" ? "consultation" : S.t, option: S.o, min: r.min - r.save, max: r.max - r.save, offer: r.offer ? r.offer.id : null, first_visit: S.first === "new" });
     render();
   });
 
   function summary() {
     var t = T(), o = opt(), r = calc();
-    var what = t.counts ? t.counts.filter(function (k) { return S.counts[k.id]; }).map(function (k) { return S.counts[k.id] + " " + k.label.toLowerCase(); }).join(" and ") + ", " + t.name.toLowerCase()
+    var what = S.know === "no" ? (S.first === "back" ? "a consultation" : "a first consultation") : t.counts ? t.counts.filter(function (k) { return S.counts[k.id]; }).map(function (k) { return S.counts[k.id] + " " + k.label.toLowerCase(); }).join(" and ") + ", " + t.name.toLowerCase()
       : (o.perTooth ? S.qty + " x " : "") + o.label.toLowerCase();
     var price = r.min - r.save === r.max - r.save ? rm(r.max - r.save) : rm(r.min - r.save) + "–" + (r.max - r.save).toLocaleString("en-MY");
     var d = days().find(function (x) { return x.key === S.day; });
@@ -294,7 +318,7 @@
     labelEl.textContent = "Your estimate";
     if (!SITE.demo) window.open("https://wa.me/" + SITE.wa + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
     form.querySelector("[data-restart]").addEventListener("click", function () {
-      S = { step: 0, t: null, o: null, counts: {}, qty: 1, first: "new", day: null, time: null, name: "", phone: "", started: true, done: false };
+      S = { pos: 0, know: null, t: null, o: null, counts: {}, qty: 1, first: null, day: null, time: null, name: "", phone: "", started: true, done: false };
       root.classList.remove("is-done"); shown = { min: 0, max: 0 }; render(-1);
     });
   }
@@ -306,7 +330,7 @@
     if (tr) {
       if (S.t !== t) { S.t = t; resetCounts(tr); S.o = null; }
       if (o && tr.options && tr.options.some(function (x) { return x.id === o; })) S.o = o;
-      S.step = 1;
+      S.know = "yes"; S.direct = true; S.pos = path().indexOf("details");
       if (!S.started) { S.started = true; track("estimate_start", { treatment: t, source: source || "link" }); }
     }
     render(1);
@@ -342,6 +366,6 @@
 
   var q = new URLSearchParams(location.search);
   if (q.get("t")) preselect(q.get("t"), q.get("o"), "link");
-  else if (root.getAttribute("data-preset")) { S.t = root.getAttribute("data-preset"); resetCounts(T()); S.step = 1; render(0); }
+  else if (root.getAttribute("data-preset")) { S.t = root.getAttribute("data-preset"); resetCounts(T()); S.know = "yes"; S.direct = true; S.pos = path().indexOf("details"); render(0); }
   else render(0);
 })();
