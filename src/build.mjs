@@ -33,8 +33,17 @@ const ICON = {
 const stars = (n = 5) => `<span class="stars" aria-label="${n} out of 5 stars">${ICON.star.repeat(n)}</span>`;
 
 // ── Shared pieces ──
-const waBtn = (label, { reason = "", source, cls = "btn btn--wa" } = {}) =>
-  `<a href="${wa("Hi, I'd like to book a visit.")}" class="${cls}" data-booking-open data-reason="${esc(reason)}" data-source="${source}">${ICON.wa}<span>${esc(label)}</span></a>`;
+// Every "book" action leads to the Smile Estimator on the home page: it is the lead form.
+const REASON_TO_T = {
+  "General check-up and cleaning": "checkup",
+  "Braces or aligners consultation": "braces",
+  "Emergency: toothache or broken tooth": "pain",
+};
+const estHref = (t = "", o = "") => `index.html${t ? `?t=${t}${o ? `&o=${o}` : ""}` : ""}#estimate`;
+const waBtn = (label, { reason = "", source, cls = "btn btn--cta" } = {}) => {
+  const t = REASON_TO_T[reason] || "";
+  return `<a href="${estHref(t)}" class="${cls}" data-estimate="${t}" data-source="${source}"><span>${esc(label.replace(/ on WhatsApp$/, "").replace(/^Book$/, "Get my estimate"))}</span></a>`;
+};
 const directWa = (label, msg, source, cls = "btn btn--ghost") =>
   `<a href="${wa(msg)}" class="${cls}" data-wa-direct data-source="${source}" target="_blank" rel="noopener">${ICON.wa}<span>${esc(label)}</span></a>`;
 
@@ -57,7 +66,7 @@ const qa = (items, base) => items.map((x, i) => `<details class="qa">
   ${f(`${base}.${i}.a`, x.a, "p")}
 </details>`).join("\n");
 
-function layout({ file, title, desc, body, schema = "" }) {
+function layout({ file, title, desc, body, schema = "", over = false, preload = "", scripts = "" }) {
   const nav = NAV.map(([href, label]) => `<a href="${href}"${href === file ? ' aria-current="page"' : ""}>${esc(label)}</a>`).join("");
   const ph = PH_KEY ? `<script>
 !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset identify alias people.set people.set_once set_config".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
@@ -72,21 +81,28 @@ posthog.register({site:"demo-dental",demo:${S.demo ? "true" : "false"}});
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 ${S.demo ? '<meta name="robots" content="noindex">' : ""}
-<meta name="theme-color" content="#F4F6F7">
+<meta name="theme-color" content="#0F2A3A">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+${preload}
 <link rel="stylesheet" href="assets/css/site.css">
 ${schema}
 ${ph}
 </head>
-<body>
+<body${over ? ' class="is-home"' : ""}>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top">
+<aside class="offers" data-offers aria-label="Offers running now" hidden>
+  <div class="wrap offers__row">
+    <div class="offers__track" data-offers-track aria-live="polite"></div>
+    <div class="offers__ctrl"><span class="offers__count" data-offers-count></span><button type="button" class="offers__next" data-offers-next aria-label="Next offer">${ICON.arrowR}</button></div>
+  </div>
+</aside>
+<header class="top${over ? " top--over" : ""}">
   <div class="wrap top__row">
-    <a href="index.html" class="brand"><span class="brand__full" data-field="site.name">${esc(S.name)}</span><span class="brand__short" data-field="site.short">${esc(S.short)}</span></a>
-    ${openNow}
+    <a href="index.html" class="brand"><span class="brand__mark" aria-hidden="true"></span><span class="brand__full" data-field="site.name">${esc(S.name)}</span><span class="brand__short" data-field="site.short">${esc(S.short)}</span></a>
     <nav class="top__nav" aria-label="Main">${nav}</nav>
-    ${waBtn("Book", { source: "header", cls: "btn btn--wa btn--sm top__book" })}
+    ${openNow}
+    ${waBtn("Book", { source: "header", cls: "btn btn--cta btn--sm top__book" })}
     <button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span></button>
   </div>
   <nav class="menu" id="menu" aria-label="Main" hidden>${nav}</nav>
@@ -106,9 +122,10 @@ ${body}
   </div>
   ${S.demo ? `<p class="wrap demo-note" data-field="site.demoNote">${esc(S.demoNote)}</p>` : ""}
 </footer>
-${waBtn("Book on WhatsApp", { source: "floating", cls: "fab" })}
-<script>window.SITE=${JSON.stringify({ wa: S.whatsapp, demo: S.demo, hours: S.hours, name: S.name })};</script>
+${waBtn("Get my estimate", { source: "floating", cls: "fab" })}
+<script>window.SITE=${JSON.stringify({ wa: S.whatsapp, demo: S.demo, hours: S.hours, name: S.name, campaigns: C.campaigns || [] })};</script>
 <script src="assets/js/site.js" defer></script>
+${scripts}
 </body>
 </html>
 `;
@@ -144,20 +161,45 @@ function home() {
     openingHoursSpecification: S.hours.map((h) => ({ "@type": "OpeningHoursSpecification", dayOfWeek: h.dow.map((d) => ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][d]), opens: h.open, closes: h.close })),
   })}</script>`;
 
+  const E = C.estimator;
+  const heroSrc = (w) => `${H.heroPhoto}?auto=format&fit=crop&q=72&w=${w}`;
+  const tick = `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
   const body = `
-<section class="hero wrap">
-  <div class="hero__text">
-    ${f("home.title", H.title, "h1")}
-    ${f("home.lead", H.lead, "p", "lead")}
-    <div class="actions">
-      ${waBtn("Book on WhatsApp", { source: "hero" })}
-      <a href="#prices" class="btn btn--ghost">See prices</a>
+<section class="hero">
+  <img class="hero__bg" src="${heroSrc(1600)}" srcset="${[640, 960, 1280, 1600, 2200].map((w) => `${heroSrc(w)} ${w}w`).join(", ")}" sizes="100vw" alt="${esc(H.heroAlt)}" width="1600" height="1067" fetchpriority="high" data-field="home.heroPhoto">
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <a href="#reviews" class="proof">${stars()}<span><strong data-field="site.rating">${S.rating}</strong> from <span data-field="site.reviewCount">${S.reviewCount}</span> Google reviews</span></a>
+      ${f("home.title", H.title, "h1", "hero__title")}
+      ${f("home.lead", H.lead, "p", "hero__lead")}
+      <div class="actions">
+        <a href="#estimate" class="btn btn--cta btn--lg" data-estimate="" data-source="hero">Get my estimate</a>
+        <a href="#prices" class="btn btn--glass btn--lg">See all prices</a>
+      </div>
+      <ul class="hero__points">${H.heroPoints.map((p, i) => `<li>${tick}${f(`home.heroPoints.${i}`, p)}</li>`).join("")}</ul>
     </div>
-    <a href="#reviews" class="rating-line">${stars()}<span><strong data-field="site.rating">${S.rating}</strong> from <span data-field="site.reviewCount">${S.reviewCount}</span> Google reviews</span></a>
+    <div class="est" id="estimate" data-est tabindex="-1" aria-labelledby="estTitle">
+      <div class="est__media" aria-hidden="true"><img data-est-img src="${E.img}?auto=format&fit=crop&crop=faces,entropy&q=70&w=880&h=300" alt="" width="880" height="300"><span class="est__badge" data-est-badge hidden></span></div>
+      <div class="est__head">
+        <h2 class="est__title" id="estTitle" data-field="estimator.title">${esc(E.title)}</h2>
+        <span class="est__step" data-est-stepnum>Step 1 of 4</span>
+      </div>
+      <div class="est__bar" aria-hidden="true"><span data-est-bar></span></div>
+      <form class="est__body" data-est-form novalidate></form>
+      <div class="est__foot" data-est-foot>
+        <div class="est__price" aria-live="polite">
+          <span class="est__label" data-est-label>Pick a treatment to see the price</span>
+          <span class="est__total"><strong data-est-total></strong><s data-est-was></s></span>
+          <span class="est__save" data-est-save></span>
+        </div>
+        <div class="est__nav">
+          <button type="button" class="btn btn--quiet" data-est-back hidden>Back</button>
+          <button type="button" class="btn btn--ink" data-est-next disabled>Continue</button>
+        </div>
+      </div>
+      <p class="est__hint" data-est-hint hidden></p>
+    </div>
   </div>
-  <figure class="hero__img">
-    <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=1100&h=1000" alt="Treatment room at the clinic" width="1100" height="1000" fetchpriority="high">
-  </figure>
 </section>
 
 <section class="prices wrap" id="prices">
@@ -212,7 +254,9 @@ function home() {
     <div>${hoursTable()}</div>
   </div>
 </section>`;
-  return layout({ file: "index.html", title: `${S.name}: dentists in TTDI, open evenings and Sundays`, desc: H.lead, body, schema });
+  const preload = `<link rel="preload" as="image" href="${heroSrc(1600)}" imagesrcset="${[640, 960, 1280, 1600, 2200].map((w) => `${heroSrc(w)} ${w}w`).join(", ")}" imagesizes="100vw">`;
+  const scripts = `<script>window.EST=${JSON.stringify(E)};</script>\n<script src="assets/js/estimator.js" defer></script>`;
+  return layout({ file: "index.html", title: `${S.name}: dentists in TTDI, open evenings and Sundays`, desc: H.lead, body, schema, over: true, preload, scripts });
 }
 
 function servicePage(key, file) {

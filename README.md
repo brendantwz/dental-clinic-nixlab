@@ -14,6 +14,7 @@ Without `POSTHOG_KEY` the pages build with analytics off.
 
 - Every editable text has `data-field="<path in content.json>"`. The Nixlab dashboard uses this to edit content.
 - `site.demo: true`: WhatsApp and phone buttons show the message they would send instead of contacting a fake number. Set it to `false` for a real client.
-- Booking: general "Book" buttons open 5 quick questions, then WhatsApp with one pre-filled message. Service "Ask" buttons go straight to WhatsApp with a short message.
-- PostHog events (cookieless, `persistence: memory`): `$pageview`, `whatsapp_click`, `booking_open`, `booking_sent`, `call_click`, `directions_click`. Every event carries `site` and `demo`.
+- **Smile Estimator** (home hero, `estimator` in content.json) is the lead form: treatment > details > when > name and number, with a live price on every tap. It sends one WhatsApp message with the whole estimate. Every "Get my estimate" button on any page leads here (`index.html?t=<treatment>&o=<option>#estimate` preselects).
+- **Offers** (`campaigns` in content.json): rotate in the bar at the top of every page, are applied in the estimator when they match, and are recommended when the visitor is one tap away. Each has an end date; with `site.demo: true`, an expired offer rolls forward `demoDays` so the showcase never shows a dead one.
+- PostHog events (cookieless, `persistence: memory`): `$pageview`, `whatsapp_click`, `estimate_start`, `estimate_step`, `estimate_offer_taken`, `estimate_sent`, `call_click`, `directions_click`. Every event carries `site` and `demo`.
 - `vercel.json` allows the site to be shown in a frame on nixlab.my (the `/launch` showcase).

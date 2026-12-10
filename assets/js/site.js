@@ -82,7 +82,7 @@
     toast.querySelector("button").onclick = function () { toast.classList.remove("is-on"); };
     clearTimeout(toastTimer); toastTimer = setTimeout(function () { toast.classList.remove("is-on"); }, 9000);
   }
-  var escapeHtml = function (s) { return s.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var escapeHtml = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   function sendWhatsApp(message, source) {
     track("whatsapp_click", { source: source, prefilled: true });
     if (SITE.demo) {
@@ -109,72 +109,63 @@
     a.addEventListener("click", function () { track("directions_click", { source: a.getAttribute("data-source") }); });
   });
 
-  /* ── Booking sheet ── */
-  var REASONS = ["General check-up and cleaning", "Braces or aligners consultation", "Emergency: toothache or broken tooth", "Filling", "Whitening", "Implant or dentures", "Not sure yet"];
-  var SLOTS = ["Morning (9am to 12pm)", "Afternoon (12pm to 5pm)", "Evening (5pm to 9pm)"];
-  var sheet = document.createElement("div");
-  sheet.className = "bflow"; sheet.setAttribute("aria-hidden", "true");
-  sheet.innerHTML =
-    '<div class="bflow__backdrop" data-close></div>' +
-    '<div class="bflow__panel" role="dialog" aria-modal="true" aria-labelledby="bfT">' +
-    '<button type="button" class="bflow__close" data-close aria-label="Close">&times;</button>' +
-    '<h2 id="bfT">Book your visit</h2>' +
-    '<p class="bflow__sub">Five quick answers, then WhatsApp opens with your message ready. We confirm the slot there.</p>' +
-    '<form novalidate>' +
-    '<div class="field"><span>Have you been here before?</span><div class="seg">' +
-    '<label><input type="radio" name="type" value="new" checked><span>First visit</span></label>' +
-    '<label><input type="radio" name="type" value="returning"><span>Been before</span></label></div></div>' +
-    '<label class="field"><span>What do you need?</span><select name="reason"></select></label>' +
-    '<div class="row2"><label class="field"><span>Day</span><input type="date" name="date" required></label>' +
-    '<label class="field"><span>Time</span><select name="time"></select></label></div>' +
-    '<label class="field"><span>Your name</span><input name="name" autocomplete="name" required></label>' +
-    '<p class="bflow__err" aria-live="polite"></p>' +
-    '<button type="submit" class="btn btn--wa">Continue to WhatsApp</button>' +
-    "</form></div>";
-  document.body.appendChild(sheet);
-  var form = sheet.querySelector("form"), err = sheet.querySelector(".bflow__err");
-  REASONS.forEach(function (r) { form.reason.add(new Option(r, r)); });
-  SLOTS.forEach(function (s) { form.time.add(new Option(s, s)); });
-  var my = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kuala_Lumpur" }).format(new Date());
-  form.date.min = my; form.date.value = my;
-  var lastFocus, source = "";
-
-  function openSheet(reason, src) {
-    lastFocus = document.activeElement; source = src || "";
-    if (reason && REASONS.indexOf(reason) > -1) form.reason.value = reason;
-    sheet.classList.add("is-open"); sheet.setAttribute("aria-hidden", "false");
-    document.documentElement.style.overflow = "hidden";
-    setTimeout(function () { form.reason.focus(); }, 60);
-    track("booking_open", { source: source, reason: form.reason.value });
+  /* ── Offers bar: the clinic's running campaigns (content.json "campaigns") ──
+     Demo mode rolls an expired end date forward by demoDays so the showcase never shows a dead offer. */
+  function offerEnd(c) {
+    var end = new Date(c.ends);
+    if (SITE.demo && (isNaN(end) || end < new Date())) {
+      end = new Date(); end.setDate(end.getDate() + (c.demoDays || 7)); end.setHours(23, 59, 0, 0);
+    }
+    return end;
   }
-  function closeSheet() {
-    sheet.classList.remove("is-open"); sheet.setAttribute("aria-hidden", "true");
-    document.documentElement.style.overflow = ""; err.textContent = "";
-    lastFocus && lastFocus.focus && lastFocus.focus();
+  var offers = (SITE.campaigns || []).map(function (c) { return Object.assign({}, c, { end: offerEnd(c) }); })
+    .filter(function (c) { return c.end > new Date(); });
+  window.OFFERS = offers;
+  function left(end) {
+    var ms = end - new Date(), d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5);
+    if (d >= 14) return "Until " + end.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+    if (d >= 1) return d + (d === 1 ? " day " : " days ") + h + "h left";
+    var m = Math.floor(ms % 36e5 / 6e4);
+    return h + "h " + m + "m left";
   }
-  sheet.querySelectorAll("[data-close]").forEach(function (el) { el.addEventListener("click", closeSheet); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && sheet.classList.contains("is-open")) closeSheet(); });
-  document.querySelectorAll("[data-booking-open]").forEach(function (a) {
-    a.addEventListener("click", function (e) { e.preventDefault(); openSheet(a.getAttribute("data-reason"), a.getAttribute("data-source")); });
-  });
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var name = form.name.value.trim();
-    if (!form.date.value) { err.textContent = "Pick a day."; form.date.focus(); return; }
-    if (!name) { err.textContent = "Add your name so we know who's messaging."; form.name.focus(); return; }
-    var d = new Date(form.date.value + "T00:00:00").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "short" });
-    var first = form.type.value === "new";
-    var msg = "Hi, I'm " + name + (first ? ", a new patient" : ", I've been to the clinic before") + ". I'd like to book: " +
-      form.reason.value.toLowerCase() + ", on " + d + ", " + form.time.value.toLowerCase() + ". Is there a slot?";
-    track("booking_sent", { source: source, reason: form.reason.value, first_visit: first });
-    closeSheet();
-    sendWhatsApp(msg, source || "booking");
-    form.name.value = "";
-  });
+  window.offerLeft = left;
+  var bar = document.querySelector("[data-offers]");
+  if (bar && offers.length) {
+    var otrack = bar.querySelector("[data-offers-track]"), count = bar.querySelector("[data-offers-count]"), nextBtn = bar.querySelector("[data-offers-next]");
+    otrack.innerHTML = offers.map(function (c, i) {
+      var href = "index.html?t=" + c.treatment + (c.option ? "&o=" + c.option : "") + "#estimate";
+      return '<a class="offer' + (i ? "" : " is-on") + '" href="' + href + '" data-estimate="' + c.treatment + '" data-option="' + (c.option || "") + '" data-source="offers-bar" data-offer="' + c.id + '">' +
+        '<span class="offer__tag">' + escapeHtml(c.label) + '</span><span class="offer__title">' + escapeHtml(c.title) + '</span>' +
+        '<span class="offer__left" data-left="' + i + '">' + left(c.end) + '</span><span class="offer__go">See my price</span></a>';
+    }).join("");
+    var items = otrack.querySelectorAll(".offer"), cur = 0, paused = false;
+    function show(n) {
+      items[cur].classList.remove("is-on"); cur = (n + items.length) % items.length; items[cur].classList.add("is-on");
+      count.textContent = items.length > 1 ? (cur + 1) + " of " + items.length : "";
+    }
+    show(0);
+    if (items.length < 2) nextBtn.hidden = true;
+    nextBtn.addEventListener("click", function () { show(cur + 1); });
+    bar.addEventListener("mouseenter", function () { paused = true; });
+    bar.addEventListener("mouseleave", function () { paused = false; });
+    bar.addEventListener("focusin", function () { paused = true; });
+    bar.addEventListener("focusout", function () { paused = false; });
+    setInterval(function () { if (!paused && !document.hidden && items.length > 1) show(cur + 1); }, 5000);
+    setInterval(function () { otrack.querySelectorAll("[data-left]").forEach(function (el) { el.textContent = left(offers[+el.getAttribute("data-left")].end); }); }, 30000);
+    bar.hidden = false;
+  }
 
-  /* ── Floating button: hide when the footer or a sheet is on screen ── */
+  /* ── Header over the hero: transparent at the top, solid once you scroll ── */
+  var top = document.querySelector(".top--over");
+  if (top) {
+    var onScroll = function () { top.classList.toggle("is-solid", window.scrollY > 24); };
+    onScroll(); window.addEventListener("scroll", onScroll, { passive: true });
+  }
+  window.siteTrack = track; window.sendWhatsApp = sendWhatsApp;
+
+  /* ── Floating button: hide when the footer is on screen (home page: estimator.js handles it) ── */
   var fab = document.querySelector(".fab"), foot = document.querySelector(".foot");
-  if (fab && foot && "IntersectionObserver" in window) {
+  if (fab && foot && !document.querySelector("[data-est]") && "IntersectionObserver" in window) {
     new IntersectionObserver(function (es) { fab.classList.toggle("is-hidden", es[0].isIntersecting); }, { threshold: 0 }).observe(foot);
   }
 })();
