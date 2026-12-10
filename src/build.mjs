@@ -42,7 +42,7 @@ const REASON_TO_T = {
 const estHref = (t = "", o = "") => `index.html${t ? `?t=${t}${o ? `&o=${o}` : ""}` : ""}#estimate`;
 const waBtn = (label, { reason = "", source, cls = "btn btn--cta" } = {}) => {
   const t = REASON_TO_T[reason] || "";
-  return `<a href="${estHref(t)}" class="${cls}" data-estimate="${t}" data-source="${source}"><span>${esc(label.replace(/ on WhatsApp$/, "").replace(/^Book$/, "Get my estimate"))}</span></a>`;
+  return `<a href="${estHref(t)}" class="${cls}" data-estimate="${t}" data-source="${source}"><span>${esc(label.replace(/ on WhatsApp$/, "").replace(/^Book$/, "Book a visit"))}</span></a>`;
 };
 const directWa = (label, msg, source, cls = "btn btn--ghost") =>
   `<a href="${wa(msg)}" class="${cls}" data-wa-direct data-source="${source}" target="_blank" rel="noopener">${ICON.wa}<span>${esc(label)}</span></a>`;
@@ -102,7 +102,7 @@ ${body}
 <footer class="foot">
   ${footCta ? `<div class="wrap foot__cta">
     <p class="foot__big">${esc(C.home.ctaTitle)}</p>
-    ${waBtn("Get my estimate", { source: "footer", cls: "btn btn--cta btn--lg" })}
+    ${waBtn("Book a visit", { source: "footer", cls: "btn btn--cta btn--lg" })}
   </div>` : ""}
   <div class="wrap foot__grid">
     <div>
@@ -115,7 +115,7 @@ ${body}
   </div>
   ${S.demo ? `<p class="wrap demo-note" data-field="site.demoNote">${esc(S.demoNote)}</p>` : ""}
 </footer>
-${waBtn("Get my estimate", { source: "floating", cls: "fab" })}
+${waBtn("Book a visit", { source: "floating", cls: "fab" })}
 <script>window.SITE=${JSON.stringify({ wa: S.whatsapp, demo: S.demo, hours: S.hours, name: S.name, campaigns: C.campaigns || [] })};</script>
 <script src="assets/js/site.js" defer></script>
 <script>window.EST=${JSON.stringify(C.estimator)};</script>
@@ -176,8 +176,14 @@ const secHead = (title, lead = "", path = "") => `<div class="sec-head">
   ${lead ? `<p class="sec-head__lead"${path ? ` data-field="${path}Lead"` : ""}>${esc(lead)}</p>` : ""}
 </div>`;
 
+const TRUST_ICONS = [
+  `<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/>`,
+  `<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8.5 14.5l2 2 4-4"/>`,
+  `<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/><path d="M17.5 4.5l1.2 1.2 2.3-2.3"/>`,
+  `<path d="M4 5.5h10a2 2 0 0 1 2 2V13a2 2 0 0 1-2 2H9l-3.5 3v-3H4a2 2 0 0 1-2-2V7.5a2 2 0 0 1 2-2z"/><path d="M16 9h4a2 2 0 0 1 2 2v5.5a2 2 0 0 1-2 2h-1.5v2.5L15 18.5h-3"/>`,
+];
 const trustStrip = () => `<section class="trust" aria-label="Why patients trust us">
-  <ul class="wrap trust__row">${C.trust.map((x, i) => `<li><strong data-field="trust.${i}.k">${esc(x.k)}</strong><span data-field="trust.${i}.v">${esc(x.v)}</span></li>`).join("")}</ul>
+  <ul class="wrap trust__row">${C.trust.map((x, i) => `<li><span class="trust__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${TRUST_ICONS[i % 4]}</svg></span><span class="trust__txt"><strong data-field="trust.${i}.k">${esc(x.k)}</strong><span data-field="trust.${i}.v">${esc(x.v)}</span></span></li>`).join("")}</ul>
 </section>`;
 
 // Treatments as products: photo, promise, price, time, one action.
@@ -185,27 +191,30 @@ const treatCard = (t, i) => {
   const c = offerFor(t.id);
   return `<article class="prod prod--${i}${t.urgent ? " prod--urgent" : ""}">
     <img src="${img(t.img, 900, 640, "&crop=faces,entropy")}" alt="" width="900" height="640" loading="lazy">
-    ${c ? `<span class="prod__offer">${esc(c.label)}: ${esc(c.title)}</span>` : ""}
+    ${c ? `<span class="prod__offer">${esc(c.label)} offer on</span>` : ""}
     <div class="prod__body">
       <h3>${esc(t.name)}</h3>
       <p class="prod__line" data-field="estimator.treatments.${i}.line">${esc(t.line)}</p>
       <p class="prod__meta"><strong>${t.urgent ? "Visit RM60" : `from ${rm(minPrice(t))}`}</strong><span>${esc(t.time)}</span></p>
       <div class="prod__actions">
-        <a href="${estHref(t.id)}" class="btn btn--cta btn--sm" data-estimate="${t.id}" data-source="treatments">${t.urgent ? "Get seen today" : "Get my price"}</a>
+        <a href="${estHref(t.id)}" class="btn btn--cta btn--sm" data-estimate="${t.id}" data-source="treatments">${t.urgent ? "Get seen today" : "See my price"}</a>
         ${t.page ? `<a href="${t.page}" class="text-link">How it works</a>` : ""}
       </div>
     </div>
   </article>`;
 };
 
-const offersSection = () => (C.campaigns || []).length ? `<section class="wrap block" id="offers">
-  ${secHead(C.home.offersTitle, "", "home.offers")}
-  <div class="deals">${C.campaigns.map((c, i) => `<a class="deal" href="${estHref(c.treatment, c.option || "")}" data-estimate="${c.treatment}" data-option="${c.option || ""}" data-source="offers-section" data-deal="${c.id}">
-    <span class="deal__tag">${esc(c.label)}</span>
-    <strong class="deal__title" data-field="campaigns.${i}.title">${esc(c.title)}</strong>
-    <span class="deal__detail" data-field="campaigns.${i}.detail">${esc(c.detail)}</span>
-    <span class="deal__foot"><span class="deal__left" data-deal-left="${c.id}"></span><span class="deal__go">See my price</span></span>
-  </a>`).join("")}</div>
+// Offers as posters: a photo, one big number, the deal, the deadline. A client's own poster image (campaigns[].poster) replaces the generated one.
+const offersSection = () => (C.campaigns || []).length ? `<section class="band band--ink offers-band" id="offers">
+  <div class="wrap block">
+    <div class="sec-head"><h2 data-field="home.offersTitle">${esc(C.home.offersTitle)}</h2></div>
+    <div class="posters">${C.campaigns.map((c, i) => `<a class="poster" href="${estHref(c.treatment, c.option || "")}" data-estimate="${c.treatment}" data-option="${c.option || ""}" data-source="offers-section" data-deal="${c.id}">
+      ${c.poster ? `<img class="poster__own" src="${c.poster}" alt="${esc(c.title)}" loading="lazy">` : `<img src="${img(c.photo, 800, 1000, "&crop=faces,entropy")}" alt="" width="800" height="1000" loading="lazy">
+      <span class="poster__tag">${esc(c.label)}</span>
+      <span class="poster__text"><strong class="poster__big" data-field="campaigns.${i}.big">${esc(c.big)}</strong><span class="poster__small" data-field="campaigns.${i}.small">${esc(c.small)}</span></span>`}
+      <span class="poster__foot"><span class="poster__left" data-deal-left="${c.id}"></span><span class="poster__go">Claim this offer</span></span>
+    </a>`).join("")}</div>
+  </div>
 </section>` : "";
 
 const priceBoard = () => `<details class="pb" id="prices">
@@ -275,7 +284,7 @@ const visitBlock = (title, path) => `<section class="wrap block visit" id="visit
       <div><dt>By MRT</dt><dd data-field="site.transit">${esc(S.transit)}</dd></div>
     </dl>
     ${hoursTable()}
-    <div class="actions"><a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(S.mapsQuery)}" target="_blank" rel="noopener" data-directions data-source="visit">Get directions</a>${waBtn("Get my estimate", { source: "visit" })}</div>
+    <div class="actions"><a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(S.mapsQuery)}" target="_blank" rel="noopener" data-directions data-source="visit">Get directions</a>${waBtn("Book a visit", { source: "visit" })}</div>
   </div>
 </section>`;
 
@@ -307,12 +316,12 @@ function home() {
   <img class="hero__bg" src="${img(H.heroPhoto, 1600)}" srcset="${heroSet}" sizes="100vw" alt="${esc(H.heroAlt)}" width="1600" height="1067" fetchpriority="high" data-field="home.heroPhoto">
   <div class="wrap hero__grid">
     <div class="hero__copy">
-      <a href="#reviews" class="proof">${stars()}<span><strong data-field="site.rating">${S.rating}</strong> from <span data-field="site.reviewCount">${S.reviewCount}</span> Google reviews</span></a>
+      <a href="#reviews" class="proof">${stars()}<span><span data-field="site.reviewCount">${S.reviewCount}</span> Google reviews</span></a>
       ${f("home.title", H.title, "h1", "hero__title")}
       ${f("home.lead", H.lead, "p", "hero__lead")}
       <div class="actions">
-        <a href="#estimate" class="btn btn--cta btn--lg" data-estimate="" data-source="hero">Get my estimate</a>
-        <a href="#treatments" class="btn btn--glass btn--lg">See treatments</a>
+        <a href="#estimate" class="btn btn--cta btn--lg" data-estimate="" data-source="hero">Book a visit</a>
+        <a href="#treatments" class="btn btn--glass btn--lg">See prices</a>
       </div>
       <ul class="hero__points">${H.heroPoints.map((p, i) => `<li>${tick}${f(`home.heroPoints.${i}`, p)}</li>`).join("")}</ul>
     </div>
@@ -320,12 +329,12 @@ function home() {
   </div>
 </section>
 ${trustStrip()}
+${offersSection()}
 <section class="wrap block" id="treatments">
   ${secHead(H.treatTitle, H.treatLead, "home.treat")}
   <div class="prods">${T.map(treatCard).join("")}</div>
   ${priceBoard()}
 </section>
-${offersSection()}
 <section class="band band--sky">
   <div class="wrap block">
     ${secHead(H.doctorsTitle, H.doctorsLead, "home.doctors")}
@@ -350,7 +359,7 @@ const pageHero = (base, p, preset, label) => {
       ${f(`${base}.hook`, p.hook, "h1")}
       ${f(`${base}.lead`, p.lead, "p", "lead")}
       ${p.price ? `<ul class="chips">${p.price.split(" · ").map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
-      <div class="actions">${preset ? `<a href="#estimate" class="btn btn--cta btn--lg" data-estimate="${preset}" data-source="${label}-hero">${preset === "pain" ? "Get seen today" : "Get my price"}</a>` : waBtn("Get my estimate", { source: `${label}-hero`, cls: "btn btn--cta btn--lg" })}</div>
+      <div class="actions">${preset ? `<a href="#estimate" class="btn btn--cta btn--lg" data-estimate="${preset}" data-source="${label}-hero">${preset === "pain" ? "Get seen today" : preset === "checkup" ? "Book a check-up" : "See my price"}</a>` : waBtn("Book a visit", { source: `${label}-hero`, cls: "btn btn--cta btn--lg" })}</div>
     </div>
     <figure class="phero__media">
       <img src="${img(p.photo, 1100, 900, "&crop=faces,entropy")}" alt="" width="1100" height="900" fetchpriority="high">
@@ -434,7 +443,7 @@ function faq() {
   <aside class="faq-page__side">
     <p class="h3">Most questions are about price.</p>
     <p class="muted">The estimator shows yours in a minute, with any offer that's running.</p>
-    ${waBtn("Get my estimate", { source: "faq-side", cls: "btn btn--cta btn--block" })}
+    ${waBtn("Book a visit", { source: "faq-side", cls: "btn btn--cta btn--block" })}
     <p class="small muted">Something else? ${directWa("Ask on WhatsApp", "Hi, I have a question: ", "faq-ask", "link-wa")}</p>
   </aside>
 </section>

@@ -66,7 +66,7 @@
     ],
     "treatTitle": "Treatments, priced before you come in",
     "treatLead": "Pick one to see your price in the estimator. Your dentist confirms it before anything starts.",
-    "offersTitle": "Offers running now",
+    "offersTitle": "This month's offers",
     "pricesTitle": "The full price list",
     "doctorsLead": "You see the same one every time. They remember your teeth, your worries and your kids' names.",
     "stepsTitle": "Your first visit, start to finish",
@@ -105,7 +105,7 @@
       "https://images.unsplash.com/photo-1629909613654-28e377c37b09"
     ],
     "faqTitle": "Before you book",
-    "ctaTitle": "Know your price before you walk in",
+    "ctaTitle": "Book a visit, see the price first",
     "ctaLead": "Four quick taps, a price on every one, and a slot that fits around work."
   },
   "prices": [
@@ -517,7 +517,11 @@
       "save": 30,
       "per": "adults",
       "ends": "2026-12-14T23:59:00+08:00",
-      "demoDays": 3
+      "demoDays": 3,
+      "poster": null,
+      "photo": "https://images.unsplash.com/photo-1777331903190-341a3dd0441b",
+      "big": "RM60",
+      "small": "scaling, usually RM90"
     },
     {
       "id": "yearend",
@@ -528,7 +532,11 @@
       "option": "clinic",
       "save": 160,
       "ends": "2026-12-31T23:59:00+08:00",
-      "demoDays": 12
+      "demoDays": 12,
+      "poster": null,
+      "photo": "https://images.unsplash.com/photo-1489278353717-f64c6ee8a4d2",
+      "big": "RM690",
+      "small": "in-clinic whitening, usually RM850"
     },
     {
       "id": "scan",
@@ -539,17 +547,21 @@
       "option": "aligners",
       "save": 500,
       "ends": "2027-01-31T23:59:00+08:00",
-      "demoDays": 30
+      "demoDays": 30,
+      "poster": null,
+      "photo": "https://images.unsplash.com/photo-1720685193964-4529228a33c1",
+      "big": "RM500 off",
+      "small": "clear aligners + free bite scan"
     }
   ],
   "estimator": {
-    "title": "Your smile estimate",
+    "title": "Book your visit",
     "note": "Prices are a guide. Your dentist confirms the final price before anything starts.",
     "steps": [
       "What would you like to sort out?",
       "A few details",
       "When suits you?",
-      "Where should we send your estimate?"
+      "Where should we confirm your booking?"
     ],
     "submit": "I'm ready for a big smile",
     "treatments": [

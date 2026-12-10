@@ -136,7 +136,7 @@
       var href = "index.html?t=" + c.treatment + (c.option ? "&o=" + c.option : "") + "#estimate";
       return '<a class="offer' + (i ? "" : " is-on") + '" href="' + href + '" data-estimate="' + c.treatment + '" data-option="' + (c.option || "") + '" data-source="offers-bar" data-offer="' + c.id + '">' +
         '<span class="offer__tag">' + escapeHtml(c.label) + '</span><span class="offer__title">' + escapeHtml(c.title) + '</span>' +
-        '<span class="offer__left" data-left="' + i + '">' + left(c.end) + '</span><span class="offer__go">See my price</span></a>';
+        '<span class="offer__left" data-left="' + i + '">' + left(c.end) + '</span><span class="offer__go">Claim offer</span></a>';
     }).join("");
     var items = otrack.querySelectorAll(".offer"), cur = 0, paused = false;
     function show(n) {

@@ -586,3 +586,93 @@ a.pb__name { text-decoration: underline; text-decoration-color: var(--line); tex
 .toast .msg { background: #DCF8C6; color: #111B21; border-radius: 8px; padding: 10px 12px; }
 .toast button { margin-top: 10px; background: none; border: 1px solid #5A6478; color: #fff; border-radius: 8px; padding: 6px 12px; font: inherit; cursor: pointer; }
 @media (min-width: 1080px) { .toast { bottom: 24px; } }
+
+/* ── v3.2: trust icons, offer posters, phone pass ── */
+.trust__row li { display: flex; align-items: center; gap: 14px; }
+.trust__ico { flex: none; width: 48px; height: 48px; border-radius: 14px; background: var(--sky); color: var(--sea); display: grid; place-items: center; }
+.trust__ico svg { width: 26px; height: 26px; }
+.trust__row li:first-child .trust__ico { background: #FFF3DC; color: #D9941A; }
+.trust__row li:first-child .trust__ico svg { fill: currentColor; }
+.trust__txt { display: grid; gap: 2px; }
+
+.offers-band .sec-head h2 { color: #fff; }
+.posters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.poster { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; aspect-ratio: 4 / 5; border-radius: var(--r-lg); overflow: hidden; color: #fff; text-decoration: none; padding: 22px; }
+.poster > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 700ms var(--ease-out); }
+.poster::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(10, 30, 42, 0.15) 0%, rgba(10, 30, 42, 0.1) 35%, rgba(10, 30, 42, 0.88) 100%); }
+.poster__own ~ .poster__foot { margin-top: auto; }
+.poster:has(.poster__own)::before { background: linear-gradient(180deg, transparent 70%, rgba(10, 30, 42, 0.8)); }
+.poster__tag { align-self: flex-start; background: var(--apricot); color: var(--ink); font-weight: 700; border-radius: 999px; padding: 6px 14px; font-size: 0.9375rem; }
+.poster__text { display: grid; gap: 4px; margin-top: auto; }
+.poster__big { font-family: var(--serif); font-weight: 400; font-size: clamp(3rem, 5vw, 4.5rem); line-height: 0.95; }
+.poster__small { font-size: 1.0625rem; color: rgba(255, 255, 255, 0.88); }
+.poster__foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.25); font-size: 0.9375rem; }
+.poster__left { color: rgba(255, 255, 255, 0.75); font-variant-numeric: tabular-nums; }
+.poster__go { background: #fff; color: var(--ink); font-weight: 600; border-radius: 999px; padding: 8px 14px; }
+@media (hover: hover) { .poster:hover > img { transform: scale(1.04); } }
+.prod__offer { font-size: 0.75rem; padding: 4px 10px; }
+
+/* Phones: room to breathe, less to scroll */
+@media (max-width: 1023px) {
+  /* Hero = one full screen; the booking card is its own section after it */
+  .hero__bg, .hero::before { height: 100svh; }
+  .hero__copy { min-height: 100svh; display: flex; flex-direction: column; padding: 132px 0 40px; }
+  .hero__copy .actions { margin-top: auto; padding-top: 28px; }
+  .hero .est { margin: 0; }
+  .hero__grid { padding-bottom: 0; }
+  .hero__grid > .est { margin-top: 56px; margin-bottom: 8px; }
+  .posters { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); scrollbar-width: none; }
+  .poster { scroll-snap-align: start; }
+}
+@media (max-width: 560px) {
+  :root { --pad: 22px; }
+  body { font-size: 1rem; line-height: 1.65; }
+  h2 { font-size: 1.75rem; }
+  .block { padding-top: 64px; padding-bottom: 64px; }
+  .sec-head { gap: 10px; margin-bottom: 28px; }
+  .sec-head__lead { font-size: 1rem; }
+  .hero__title { font-size: 2.75rem; line-height: 1.05; margin-top: 24px; }
+  .hero__lead { font-size: 1.0625rem; line-height: 1.6; margin-top: 20px; }
+  .hero__points { margin-top: 24px; gap: 12px; flex-direction: column; }
+  .hero .btn--glass { display: inline-flex; }
+  .hero .actions { gap: 10px; }
+  .trust__row { grid-template-columns: 1fr; padding-block: 8px; }
+  .trust__row li, .trust__row li:nth-child(odd) { padding: 14px 0; border-top: 1px solid var(--line); }
+  .trust__row li:first-child { border-top: 0; }
+  .trust__row strong { font-size: 1.1875rem; }
+  .trust__ico { width: 42px; height: 42px; border-radius: 12px; }
+  /* Dentists: compact side-by-side cards */
+  .doc { grid-template-columns: 112px 1fr; }
+  .doc img { aspect-ratio: auto; height: 100%; min-height: 0; }
+  .doc__body { padding: 18px; gap: 6px; }
+  .doc h3 { font-size: 1.25rem; }
+  .doc__body > p:nth-of-type(3), .doc__langs { display: none; }
+  /* First visit: swipe through the steps */
+  .journey { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 72%; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); scrollbar-width: none; }
+  .journey__step { display: grid; grid-template-columns: 1fr; padding: 0; border: 0; scroll-snap-align: start; }
+  .journey__step img { grid-row: auto; margin-bottom: 10px; }
+  .journey__n { top: 12px; left: 12px; }
+  /* Reviews: smaller cards, text clamped */
+  .reviews { padding: 64px 0; }
+  .reviews__head { margin-bottom: 24px; }
+  .score__num { font-size: 2.25rem; }
+  .review { width: 264px; padding: 16px; gap: 10px; font-size: 0.9375rem; }
+  .review blockquote p { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  .marquee + .marquee { margin-top: 12px; }
+  /* Visit: one photo, the facts */
+  .visit__gallery img:not(:first-child) { display: none; }
+  .visit__gallery { grid-template-columns: 1fr; }
+  .faq-block .qa:nth-child(n+5) { display: none; }
+  .prod { flex-basis: 82%; }
+  .foot__cta { padding-top: 48px; padding-bottom: 40px; }
+}
+@media (max-width: 560px) {
+  .trust__row { grid-template-columns: 1fr 1fr; gap: 0 14px; }
+  .trust__row li, .trust__row li:nth-child(odd) { flex-direction: column; align-items: flex-start; gap: 10px; padding: 18px 0; border-top: 0; }
+  .trust__row li:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .trust__row strong { font-size: 1.0625rem; }
+  .trust__row span { font-size: 0.875rem; }
+  .poster { padding: 18px; }
+  .poster__foot { flex-direction: column; align-items: stretch; gap: 10px; font-size: 0.875rem; }
+  .poster__go { text-align: center; }
+}

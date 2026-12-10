@@ -230,7 +230,6 @@
       if (changed) { S.o = null; resetCounts(T()); }
       if (!S.started) { S.started = true; track("estimate_start", { treatment: S.t, source: "tile" }); }
       setMedia(); updatePrice(); validate();
-      setTimeout(function () { if (S.step === 0 && S.t === el.value) go(1); }, reduce ? 0 : 260);
     }
     if (el.name === "o") { S.o = el.value; render(0); }
     if (el.name === "first") S.first = el.value;
@@ -279,8 +278,8 @@
   function renderDone() {
     var s = summary();
     var msg = "Hi " + (SITE.name || "") + ", I'm " + S.name.trim() + (S.first === "new" ? ", a new patient" : ", I've been to the clinic before") + ". " +
-      "My smile estimate: " + s.what + ", " + s.price + (s.offer ? " (" + s.offer.label + " price)" : "") + ". " +
-      "I'd like " + s.when + ". My number is +60" + S.phone + ".";
+      "I'd like to book: " + s.what + " (estimate " + s.price + (s.offer ? ", " + s.offer.label + " price" : "") + "). " +
+      "Preferred time: " + s.when + ". My number is +60" + S.phone + ".";
     form.innerHTML = '<div class="done">' +
       '<span class="done__tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
       '<p class="est__q">You\'re all set, ' + esc(S.name.trim().split(" ")[0]) + ".</p>" +
@@ -290,7 +289,7 @@
       '<button type="button" class="link" data-restart>Start a new estimate</button></div>';
     root.classList.add("is-done");
     bar.style.transform = "scaleX(1)";
-    stepNum.textContent = "Sent";
+    stepNum.textContent = "Booked";
     backBtn.hidden = true; nextBtn.hidden = true; hint.hidden = true;
     labelEl.textContent = "Your estimate";
     if (!SITE.demo) window.open("https://wa.me/" + SITE.wa + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
