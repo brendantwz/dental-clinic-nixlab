@@ -615,8 +615,8 @@ a.pb__name { text-decoration: underline; text-decoration-color: var(--line); tex
 /* Phones: room to breathe, less to scroll */
 @media (max-width: 1023px) {
   /* Hero = one full screen; the booking card is its own section after it */
-  .hero__bg, .hero::before { height: 100svh; }
-  .hero__copy { min-height: 100svh; display: flex; flex-direction: column; padding: 132px 0 40px; }
+  .hero__bg, .hero::before { height: 90svh; }
+  .hero__copy { min-height: 90svh; display: flex; flex-direction: column; padding: 132px 0 40px; }
   .hero__copy .actions { margin-top: auto; padding-top: 28px; }
   .hero .est { margin: 0; }
   .hero__grid { padding-bottom: 0; }

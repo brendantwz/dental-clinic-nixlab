@@ -292,7 +292,7 @@
   function summary() {
     var t = T(), o = opt(), r = calc();
     var what = S.know === "no" ? (S.first === "back" ? "a consultation" : "a first consultation") : t.counts ? t.counts.filter(function (k) { return S.counts[k.id]; }).map(function (k) { return S.counts[k.id] + " " + k.label.toLowerCase(); }).join(" and ") + ", " + t.name.toLowerCase()
-      : (o.perTooth ? S.qty + " x " : "") + o.label.toLowerCase();
+      : o.what || (o.perTooth ? S.qty + " x " : "") + o.label.toLowerCase();
     var price = r.min - r.save === r.max - r.save ? rm(r.max - r.save) : rm(r.min - r.save) + "–" + (r.max - r.save).toLocaleString("en-MY");
     var d = days().find(function (x) { return x.key === S.day; });
     var when = (d ? (d.label === "Today" || d.label === "Tomorrow" ? d.label.toLowerCase() + " (" + d.date + ")" : d.label + " " + d.date) : "") + ", " + S.time;

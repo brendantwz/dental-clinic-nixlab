@@ -515,13 +515,13 @@
       "detail": "For every adult on a check-up and clean.",
       "treatment": "checkup",
       "save": 30,
-      "per": "adults",
       "ends": "2026-12-14T23:59:00+08:00",
       "demoDays": 3,
       "poster": null,
       "photo": "https://images.unsplash.com/photo-1777331903190-341a3dd0441b",
       "big": "RM60",
-      "small": "scaling, usually RM90"
+      "small": "scaling, usually RM90",
+      "option": "adults"
     },
     {
       "id": "yearend",
@@ -573,26 +573,26 @@
         "short": "Check-up",
         "img": "https://images.unsplash.com/photo-1777331903190-341a3dd0441b",
         "time": "About 40 minutes",
-        "counts": [
+        "line": "Catch small problems while they're still small and cheap. Kids from age 2.",
+        "page": "check-ups.html",
+        "options": [
           {
             "id": "adults",
-            "label": "Adults",
+            "label": "Adult",
+            "sub": "Check-up RM40 + scaling RM90. X-rays RM35 only if needed.",
+            "what": "a check-up and clean for an adult",
             "min": 130,
-            "max": 165,
-            "start": 1,
-            "note": "Check-up RM40 + scaling RM90. X-rays RM35 only if needed."
+            "max": 165
           },
           {
             "id": "kids",
-            "label": "Kids under 12",
+            "label": "Kid under 12",
+            "sub": "Check-up RM30",
+            "what": "a kids' check-up (under 12)",
             "min": 30,
-            "max": 30,
-            "start": 0,
-            "note": "Check-up RM30"
+            "max": 30
           }
-        ],
-        "line": "Catch small problems while they're still small and cheap. Kids from age 2.",
-        "page": "check-ups.html"
+        ]
       },
       {
         "id": "whitening",
