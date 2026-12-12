@@ -12,7 +12,7 @@ All text lives in `src/content.json`. Never edit the `.html` files by hand: they
 ```
 POSTHOG_KEY=phc_... POSTHOG_HOST=https://us.i.posthog.com node src/build.mjs
 ```
-Without `POSTHOG_KEY` the pages build with analytics off.
+Without `POSTHOG_KEY` the pages build with analytics off. The page code is in `src/render.mjs`; the dashboard uses a copy, so after changing it (or the assets) run `node scripts/sync-templates.mjs` in `nixlab-client-portal`.
 
 - Every editable text has `data-field="<path in content.json>"`. The Nixlab dashboard uses this to edit content.
 - `site.demo: true`: WhatsApp and phone buttons show the message they would send instead of contacting a fake number. Set it to `false` for a real client.
